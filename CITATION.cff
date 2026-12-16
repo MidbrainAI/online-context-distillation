@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or the recorded results, please cite the accompanying preprint."
+type: software
+title: "Online Context Distillation: Learning from a Single Forward Pass"
+authors:
+  - family-names: Derehag
+    given-names: Jesper
+    affiliation: MidBrain AI
+repository-code: "https://github.com/MidbrainAI/online-context-distillation"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Online Context Distillation: Learning from a Single Forward Pass"
+  authors:
+    - family-names: Derehag
+      given-names: Jesper
+      affiliation: MidBrain AI
+  year: 2026
+  notes: Preprint
+  url: "https://github.com/MidbrainAI/online-context-distillation/blob/main/paper/paper.pdf"

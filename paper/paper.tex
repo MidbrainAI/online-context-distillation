@@ -1,0 +1,754 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,margin=1in,columnsep=0.25in]{geometry}
+\usepackage{microtype,graphicx,booktabs,amsmath,amssymb,natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Online Context Distillation: Learning from a Single Forward Pass},
+  pdfauthor={Jesper Derehag}
+}
+\title{Online Context Distillation: Learning from a Single Forward Pass}
+\author{Jesper Derehag\\
+{\small\href{https://www.midbrain.ai}{MidBrain AI}}\\
+{\small\href{mailto:jesper@midbrain.ai}{\texttt{jesper@midbrain.ai}}}}
+\setlength{\tabcolsep}{4.5pt}
+\date{}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+Context distillation usually requires a separate training pipeline to learn some form of adapter that is then lifecycle-managed and applied to a serving model. 
+We propose a method called online-context-distillation that simultaneously learns a LoRA adapter at the same time as serving inference in an online fashion. Initially we keep a document in-context, then as queries arrive we mask those (document) tokens in the attention computation and use the block-wise residual as the target for ridge regression. By using a fused kernel we are able to simultaneously perform inference with the document in-context but doing direct adapter updates, thus keeping the VRAM and compute to a minimum during the training phase. Thus, we learn the adapter using predominantly a single forward pass (something that would be performed anyway as part of normal inference serving), eliminating the need for a separate training infrastructure. 
+
+Across 3 classification tasks using Mistral-7B, our method reaches 81.6\% accuracy with 10\% document-free passes, compared with 81.9\% with the document in-context. During training, our fused kernel cost $\approx 4\%$ more compute than the pure inference pass on vLLM. But already after $\approx 50$ requests, the model is close to convergence and the document can be removed from in-context and purely be served as an adapter. After which point our method is 26.6\%-46.9\% cheaper than a statically KV-cached document, and 75.5\%-90\% cheaper under more realistic production cache-hit scenarios. This means that the training is breaking even already at 3 requests after the switch. Additionally, our LoRA adapter uses about 80 MiB VRAM, as compared to about 1 GiB KV-cache for a 8K token document. That's VRAM that can potentially be used for more KV-cache or larger models.
+\end{abstract}
+
+\section{Introduction}
+
+A language model can adapt to a task from demonstrations or instructions in its prompt without changing its weights \citep{brown2020language}. When the same worked examples precede every arithmetic question, or the same passage accompanies a series of questions about an article, part of the prompt stays fixed while the query changes. We call that fixed material the \emph{document}. A service can cache its keys and values and avoid computing them again \citep{zheng2024sglang}. The document is still not free: every query token and every generated token attends to the cached prefix at every layer, and the prefix occupies GPU memory for as long as it remains cached. A user's instructions can recur in the same way: the user may specify a preferred terminology or output format once, while the service includes those instructions on every subsequent request. Whether it is worth fitting an adapter depends on how many of those requests arrive before the instructions change.
+
+Context distillation offers a way to remove that recurring cost by learning an update that lets the model answer as if the document were still present \citep{askell2021general,snell2022learning}. The usual division of work is straightforward. The serving system answers requests with the document in the prompt; a separate training pipeline collects examples, runs the model to fit an update, and returns it for deployment. By the time training begins, however, the serving system has already run the model with the document on the very requests from which it is to learn. Could the service use those same forward passes to fit the update as it answers requests?
+
+We study \emph{online context distillation}, in which the forward pass that answers a query also reveals how the document contributed to the computation.\footnote{Code and data: \url{https://github.com/MidbrainAI/online-context-distillation}} At each fitted layer, each token position used for fitting supplies a feature--target pair: the masked attention feature and the correction needed to recover the original attention output. The service fits a \emph{document adapter} from these pairs across requests, without labeled answers or a separate training pipeline. During \emph{in-context serving}, the document influences how the model represents the query. During \emph{adapter serving}, the model receives the query without the document, and it is on that representation that the learned update must act. How much of the document's effect can be recovered from in-context serving alone is therefore an empirical question.
+
+Running a query both with and without the document would let us observe the difference directly, but the second execution costs GPU time. Fitting the adapter also costs GPU time, and the service recovers that cost only on later requests that would otherwise have included the document. How many such requests are needed depends in part on the serving load: a document that fits in the prefix cache when served alone may be evicted when other documents are in use. We therefore ask three questions:
+\par\begingroup\setlength{\parskip}{2pt}
+\noindent\textbf{RQ1.} Can context distillation learn from serving forward passes, with few or no additional passes and no separate training pipeline?
+
+\noindent\textbf{RQ2.} How much total GPU time does online context distillation save over a request stream?
+
+\noindent\textbf{RQ3.} How much GPU time and per-document VRAM can adapter serving save under realistic serving loads?
+\par\endgroup
+
+This paper makes two contributions. First, we show how to learn a document adapter online with few or no additional forward passes. The fitting targets come from attention during in-context serving, so the service need not retain messages for replay or run a separate training pipeline. Second, we measure how much GPU time and per-document VRAM adapter serving saves as load varies, and use the measured serving costs to project GPU-time savings at published prefix-cache hit rates. We tested the method on GSM8K, a benchmark of grade-school word problems that require several steps of arithmetic \citep{cobbe2021training}. The document contained worked examples, and the request stream mixed new math problems with unrelated questions. On paired streams of 250 requests, accumulated ridge reduced total GPU time by 19.2\% on Mistral and 25.3\% on Qwen, with post-switch accuracy falling from 50.0\% to 48.6\% and from 95.1\% to 87.5\%, respectively.
+
+\section{Related Work}
+\vspace{-8pt}
+\label{sec:related}
+
+\subsection{Reusing a Document Across Requests}
+Prefix caching and context distillation both exploit repetition across requests, but they save different work. PagedAttention and RadixAttention allow requests to share keys and values for a common prefix \citep{kwon2023efficient,zheng2024sglang}. A cache hit avoids another prefill of the document; each generated token still attends to it. This remains true even when a model can reuse another model's prefill by reconstructing its cache from per-head ridge maps \citep{heo2026cache}. In output-based context distillation, a student with a shorter prompt learns to match a teacher that has read the document \citep{askell2021general,snell2022learning}. Later requests can omit the distilled material, including, for example, written task instructions from Super-NaturalInstructions \citep{wang2022super,snell2022learning}. The cost is in obtaining the teacher outputs and training the student. Sharing accelerators between inference and fine-tuning, as in FlexLLM \citep{oliaro2026flexllm}, can reduce contention for hardware, but the training examples still have to be processed. Doc-to-LoRA pays much of the training cost across documents: once trained, its hypernetwork can generate an adapter for a new document before any requests for it arrive \citep{charakorn2026doctolora}. \citet{derehag2026d2l} examined where Doc-to-LoRA adapters went wrong on questions the model could answer correctly with the document in context. Of those errors, 46\% matched the answer to a different question about the same document.
+
+One way to improve coverage of a document is to generate questions about its contents and use the resulting question--answer pairs for distillation \citep{kujanpaa2025efficient,eyuboglu2026cartridges}. In the Doc-to-LoRA analysis, fitting on generated questions improved accuracy on answers covered by those questions but reduced accuracy on uncovered answers \citep{derehag2026d2l}.
+
+A document can also describe a task through worked examples. \citet{hendel2023task} extract a task vector from those examples and apply it to subsequent queries in their place. Function vectors combine outputs from selected attention heads \citep{todd2024function}; the selection and weighting of heads can themselves be learned \citep{saglam2025representations}. In-context vectors likewise steer the model with directions extracted from demonstrations \citep{liu2024incontext}, which can be refined over successive forwards without backpropagation \citep{liu2025iterative}. Several methods also account for how the effect of a demonstration varies with the query. SITE mixes the task embedding with the current head activations \citep{park2026soft}, while In-Context Routing trains a router across tasks so that the query determines how to combine attention directions \citep{li2026routing}.
+
+\subsection{Fitting the Effect of a Document}
+The dependence on the query also matters when the document is to be replaced by a weight update. For a block consisting of attention followed by an MLP, \citet{dherin2025implicit} express the effect of context for a given input as a low-rank change to the MLP weights. A change that is exact for one input need not reproduce the effect on the next; \citet{mazzawi2025transmuting} therefore study approximations that can be reused across inputs. The Linear Task Vector of \citet{kwon2026alignment} estimates this dependence directly from calibration queries. The method records two hidden states for each unlabelled query: $h_0$ without demonstrations and $h_D$ with them. It then fits a ridge map from $h_0$ to $h_D-h_0$. On a new request the matrix is fixed, but the correction depends on the query's hidden state. Fitting the map requires no gold answers, but each calibration query must be run twice, once with the demonstrations and once without them.
+
+Attention-Patching \citep{woo2026learn} fits a related correction at each attention output projection. Algorithm~1 records the in-context outputs once per calibration pair. For each layer being fitted, it reruns the query and gold answer without demonstrations, keeping the preceding patches active. The input to that layer's output projection is the feature used to fit its patch. Their Appendix~A.2 distinguishes this observed feature from the approximation available by masking: renormalizing attention over the remaining tokens leaves the layer input unchanged, even though removing the document can change that input.
+
+On GSM8K, \citet[Fig.~7]{woo2026learn} measured how many queries it took for Attention-Patching to recover its offline calibration cost relative to prefix caching. With Llama-3.2-3B-Instruct generating 512 tokens per query, they report about 25 queries for an 8K-token prefix and 9 for a 16K-token prefix. These estimates include both activation collection and the ridge solve.
+
+\subsection{Learning From the Serving Stream}
+\citet{derehag2026online} showed that retaining activations during inference and reusing them to update a LoRA adapter reduced end-to-end processing time by approximately 33\% compared with replaying the interaction on a separate trainer. However, retaining the activations increased peak GPU memory from 3.04 to 16.06~GiB. In this work, we investigate whether the model can learn from the same forward pass without retaining the activations required for backpropagation.
+
+By forming feature--target pairs as it answers requests, the service can discard each request after processing it. Sequential ridge regression accumulates a Gram matrix and an input--response sum from which the coefficients can be recovered \citep{vovk1998competitive,azoury1999relative}. RanPAC uses this property to fit a classifier on frozen vision features: the Gram matrix and per-class feature sums suffice to update the fit without replaying earlier images \citep{mcdonnell2023ranpac}. In the usual online prediction protocol, the learner acts before receiving feedback \citep{littlestone1994weighted,zinkevich2003online}. In our setting, the model answers each request with the document in context, and the attention output itself supplies the regression target, even when no feedback on the correctness of the answer is available.
+
+Regression appears elsewhere in transformers in two distinct roles. When examples of a regression problem are presented in the prompt, attention can implement gradient steps \citep{vonoswald2023gradient,ahn2023preconditioned,chen2024multihead} or compute a ridge predictor in context \citep{akyurek2023what,bai2023statisticians}; OFA draws on the preconditioning interpretation for few-shot adaptation \citep{gao2025adaptation}. The predictor in those in-context constructions answers the problem in the prompt. When editing an existing model, by contrast, the regression is fitted to the model's own features. ROME and EMMET impose one or more key--value associations as equality constraints, while MEMIT fits new associations by penalized least squares \citep{meng2022locating,gupta2024unified,meng2023mass}. In document adaptation the association to be learned is not specified in advance: its target has to be obtained while the model still has the document.
+
+Test-time learning also differs in how long the fitted state is retained. The online variant of \citet{pmlr-v119-sun20b} carries a feature extractor adapted on unlabelled images forward to the next image. In recurrent test-time training the fitted weights instead serve as memory for one sequence \citep{pmlr-v267-sun25h}; MesaNet and Gated KalmaNet use regularized regression to update such a memory from preceding tokens \citep{vonoswald2025mesanet,peng2025kalmanet}. We fit a single adapter across requests that share a document and evaluate it on subsequent requests with the document removed.
+
+\section{Methods}
+\subsection{Online Context Distillation}
+\label{sec:method}
+To fit the adapter, we need to know how each attention block would respond to the query without the document. Masking the document tokens alone does not tell us this: it changes which tokens the block attends to but leaves its input unchanged. We therefore use the masked attention feature as an approximation and investigate whether measuring the feature directly on a sample of requests without the document improves the fit. In either case, we can fit the adapter using accumulated ridge regression or update its low-rank factors directly.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/online-serving.pdf}
+\caption{Online context distillation with masking and accumulated ridge. During in-context serving, we record the attention weights of each query token. By masking the document tokens, we estimate what the attention output would have been without the document. The adapter learns to predict the difference between this estimate and the observed output, allowing subsequent requests to omit the document.}
+\label{fig:serving-architecture}
+\end{figure*}
+
+\subsubsection{Constructing the Online Regression Target}
+\label{sec:split}
+At each attention output projection, let $x$ denote the feature representing the query without the document and $y$ the correction needed to recover the projected output observed with the document. The adapter learns a function $f$ such that $f(x)\approx y$. Once the document has been removed, the attention output at that layer becomes $W_Ox+f(x)$, where $W_O$ is the frozen attention output-projection weight matrix.
+
+Fix a layer $\ell$, an attention head and a query position $i$ in request $t$. Index the keys attended to at this position by $j$ and write the recorded head output as $z=\sum_j a_jv_j$, where $a_j$ is the attention weight on key $j$ and $v_j$ its value. Let $C$ denote the document tokens and $m=\sum_{j\in C}a_j$ the fraction of attention assigned to them. Removing their contribution leaves the remaining attention weights summing to $1-m$. Renormalizing these weights to sum to one gives
+
+\begin{equation}
+  z_{\neg C} =
+  \frac{z-\sum_{j\in C}a_jv_j}{1-m},\qquad m<1.
+  \label{eq:split}
+\end{equation}
+
+This is the attention output on the remaining keys at the recorded layer input \citep{woo2026learn}. With masking alone, $x_{\ell,t,i}$ concatenates the masked head outputs $z_{\neg C}$ at that position, and $z_{\ell,t,i}$ concatenates the corresponding original head outputs $z$. We write $W_{O,\ell}$ for the output projection at layer $\ell$. The target is $y_{\ell,t,i}=W_{O,\ell}(z_{\ell,t,i}-x_{\ell,t,i})$, before any subsequent normalization.
+
+In \emph{masking only}, both quantities come from the in-context execution (Figure~\ref{fig:serving-architecture}). The target is the observed change at fixed layer inputs, but $x_{\ell,t,i}$ only approximates the feature the adapter will receive: removing the document can change both token positions and the outputs of earlier layers.
+
+To observe that feature directly, we run a subset of fitting requests a second time without the document, with the current adapter active in preceding layers. We call this \emph{masking with sampled document-free passes}. On this pass, $x_{\ell,t,i}$ is the input actually observed at the projection without the document. The target $y_{\ell,t,i}$ is again the in-context projection output minus $W_{O,\ell}x_{\ell,t,i}$. Each token position used on this pass supplies a second pair to the same regression. The extra forward pass is used for learning; the user receives the original in-context answer.
+
+\subsubsection{Learning Across Requests}
+\label{sec:fit}
+
+We fit a single adapter for each document using one of two update rules. \emph{Accumulated ridge} retains sufficient statistics and solves for the adapter at a checkpoint. The \emph{direct adapter update} adjusts the adapter on each request after warm-up. Either rule can use masking alone or masking with sampled document-free passes.
+
+\paragraph{Accumulated ridge.} For each layer, we fit an affine correction $f(x)=Ax+b$ to the feature--target pairs collected across requests. We accumulate two matrix sums across requests and discard each request's features and targets once both sums have been updated.
+
+Omitting the layer index, let $w_{t,i}$ be the weight assigned to position $i$ of request $t$. We append a constant 1 to the feature, $\tilde x_{t,i}=(x_{t,i}^\top,1)^\top$, so that the regression can learn an intercept in addition to the linear correction. Starting with $S=T=0$, we update two matrix sums on each forward pass:
+\begin{subequations}\label{eq:ridge}
+\begin{equation}
+\begin{aligned}
+ S &\gets S+\sum_i w_{t,i}\tilde x_{t,i}\tilde x_{t,i}^\top,\\
+ T &\gets T+\sum_i w_{t,i}\tilde x_{t,i} y_{t,i}^\top .
+\end{aligned}
+\label{eq:ridge-update}
+\end{equation}
+After request $t$, $S_t$ contains the weighted sum of feature outer products and $T_t$ the weighted sum of feature--target outer products across all requests served so far, including any sampled document-free passes. We denote the sum of the weights of all contributing pairs by $N_t$. At a checkpoint, we solve for the coefficient matrix $\Theta_t$ using ridge regularization of strength $\gamma$:
+\begin{equation}
+ (S_t+N_t\gamma D)\Theta_t=T_t,\qquad D=\operatorname{diag}(1,\ldots,1,0).
+\label{eq:ridge-solve}
+\end{equation}
+\end{subequations}
+The fitted correction is $f(x)=\Theta_t^\top\tilde x$, where $\Theta_t^\top=[A\;\;b]$. The zero in $D$ leaves the intercept $b$ unpenalized. Since the appended coordinate is always 1, the bottom-right entry of $S_t$ equals $N_t$. Scaling the penalty by $N_t$ gives ridge regression on the weighted mean squared error. The implementation uses the equivalent centered solve.
+
+For classification, we give the position predicting the answer the combined weight of the remaining query positions, with a minimum weight of 1. We set $\gamma=v_L(\rho+\lambda/N_t)$, where $v_L$ is the mean centered feature variance in the last layer. The parameter $\rho$ determines the asymptotic regularization strength relative to this variance, while $\lambda$ increases regularization early in the stream, when few requests have contributed to the fit.
+
+\paragraph{Direct adapter update.} Accumulated ridge requires the service to retain $S_t$ and $T_t$ for each document and fitted layer throughout learning. For input and output widths of $d$, these two matrices are each approximately $d\times d$. A rank-$r$ adapter instead retains two factors of approximately $d\times r$ elements each. After warm-up, this reduces the storage required per layer from $O(d^2)$ to $O(dr)$. Only one of the two factors needs to be updated on each request, reducing the amount of learning state read and written. The cost of this memory reduction is that we can no longer recompute the ridge solution over earlier requests without retaining the accumulated matrix sums.
+
+We parameterize the rank-$r$ correction as $f(x)=QP^\top\tilde x$. The columns of $Q$ define $r$ output directions, while $P^\top\tilde x$ gives the coefficients used to combine them. During warm-up, we buffer target rows and take their leading $r$ right singular vectors as the columns of $Q$. We then discard the buffer and hold $Q$ fixed, updating only $P$.
+
+We form $\tilde x$ by appending $\sqrt{v}$ to $x$ as the intercept coordinate. Here $v$ is the running mean of the per-request feature variance in the last fitted layer. For one forward pass on request $t$, $X_t$ contains the augmented feature rows and $Y_t$ the target rows, with row $i$ of each scaled by $\sqrt{w_{t,i}}$. In the output basis, $Y_tQ$ gives the targets and $X_tP$ the predictions of the current input factor $P$. We compute an updated factor $P^+$ that reduces the prediction error on the current request, using the damping coefficient $\eta_t$ to penalize large changes to $P$. The regularized affine projection update \citep{ozeki2016affine} is
+\begin{equation}
+\begin{aligned}
+ R_t &= Y_t Q-X_t P,\\
+ P^+ &= P+X_t^\top(X_t X_t^\top+\eta_t I)^{-1}R_t .
+\end{aligned}
+\label{eq:direct}
+\end{equation}
+For a forward pass contributing $n$ token positions, accumulating two outer products per position in Equation~\ref{eq:ridge-update} requires $O(nd^2)$ operations per layer, followed by an $O(d^3)$ solve at each checkpoint. In Equation~\ref{eq:direct}, computing the residual and updating $P$ requires $O(ndr)$ operations. Forming $X_tX_t^\top$ requires $n^2$ inner products of width $d+1$, including the intercept. We solve the resulting $n\times n$ system and discard the matrix. After warm-up, each direct update requires $O(ndr+n^2d+n^3)$ operations, fewer than accumulated ridge when both $n$ and $r$ are small relative to $d$.
+
+In our direct-update experiments, we set $\eta_t=10dv$, where $d$ is the input width. If a sampled document-free pass supplies a second update, it starts from the factor obtained by masking.
+
+\subsubsection{Switching to Adapter Serving}
+
+In the timed stream, the service checks the adapter on every 10th request during fitting. It runs the query without the document, using the answer just served as the continuation, and records the fraction of answer tokens the adapter predicts correctly given the preceding tokens. For accumulated ridge, the service switches when this fraction averages at least 0.9 over the last 5 checks with a fitted adapter. With masking only, the check determines when to switch but does not update the adapter. With sampled document-free passes, the same pass also supplies feature--target pairs for fitting.
+
+\subsection{Experimental Design}
+We evaluate three types of documents: worked examples, written instructions and factual passages. In the first two settings, the model learns how to perform a task from the document. In the third, it must learn which information in the document is relevant to each question.
+
+\noindent\textbf{Models and tasks.} We use 3 instruction-tuned checkpoints: \href{https://huggingface.co/google/gemma-2-2b-it}{\textit{google/\allowbreak gemma-2-2b-it}} (Gemma), \href{https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507}{\textit{Qwen/\allowbreak Qwen3-4B-Instruct-2507}} (Qwen), and \href{https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3}{\textit{mistralai/\allowbreak Mistral-7B-Instruct-v0.3}} (Mistral). Each serving-time measurement uses 1 NVIDIA L40S. Across tasks, we compare the adapter with the frozen model answering the same held-out queries with and without the document. The first comparison tells us how closely the adapter reproduces in-context behavior; the second tells us how much the model could do unaided.
+
+\noindent\textbf{Classification.} A classification request gives us a simple way to study learning from a single pass: scoring the candidate label tokens both determines the model's answer and supplies the features for masking. We test all 3 models on 12 classification tasks (Table~\ref{tab:tasks}). A single-task document contains up to 5 demonstrations per class from one task. For example, the TREC document contains 30 questions and their corresponding answer types, 5 for each of 6 classes. The adapter must learn to classify new questions from these examples. For each single-task document we fit on up to 25 calibration queries per class and up to 400 additional queries, and evaluate on up to 500 held-out queries.
+
+A mixed-task document combines demonstrations from 4 tasks. We interleave requests from these 4 tasks with requests from 3 additional tasks for which the document contains no demonstrations. All 7 tasks contribute to fitting. We use 2 such documents to examine whether the adapter can learn several tasks simultaneously and how it affects requests unrelated to the demonstrations.
+
+\begin{table}[t]
+\centering
+\caption{Classification tasks and number of distinct answer labels. ARC-Easy has 5 labels across the sampled questions; individual questions can have fewer alternatives.}
+\label{tab:tasks}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Task & Classification objective & Classes \\
+\midrule
+AG News & News topic & 4 \\
+SST-2 & Sentiment & 2 \\
+TREC & Question answer type & 6 \\
+CommonsenseQA & Commonsense reasoning & 5 \\
+PIQA & Physical reasoning & 2 \\
+SST-5 & Sentiment & 5 \\
+MR & Movie review sentiment & 2 \\
+MRPC & Paraphrase detection & 2 \\
+CB & Textual entailment & 3 \\
+COPA & Causal reasoning & 2 \\
+CREAK & Factual claim verification & 2 \\
+ARC-Easy & Science questions & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Generation.} For learning from examples, we use GSM8K, where the model sees worked arithmetic solutions, and CommonGen, where it sees example captions. Each task has 4 documents, with 8 solutions or 32 captions per document. We fit on 400 task queries and up to 100 unrelated questions and evaluate on 150 held-out task queries per document. For written instructions we use 6 Super-NaturalInstructions tasks, each with 300 fitting inputs and 100 held-out inputs. For factual questions we use SQuAD: later questions concern the same article but can ask for a different fact. We report means over 12 completed articles on Gemma and 8 on Mistral.
+
+\noindent\textbf{Offline comparisons.} We compare online context distillation with three methods that fit an adapter from previously logged requests. All three use the same requests and teacher answers as the online learner.
+\begin{enumerate}
+\item \textbf{Attention-Patching} \citep{woo2026learn} fits a correction to each attention output projection by ridge regression. It reruns each request without the document for every layer being fitted, with the corrections from preceding layers active.
+\item \textbf{Block replay} fits rank-32 LoRA adapters \citep{hu2022lora} to the attention and MLP projections. Each transformer block is trained separately to reproduce its in-context output with the document masked. Backpropagation is confined to the block being fitted.
+\item \textbf{End-to-end distillation} \citep{snell2022learning} fits rank-32 LoRA adapters to the attention and MLP projections by minimizing the KL divergence between the model's output distributions with and without the document. Gradients propagate through the entire model.
+\end{enumerate}
+
+We evaluate how closely the adapter reproduces in-context behavior (RQ1), whether the resulting GPU savings recover the cost of learning (RQ2), and how these savings vary with concurrency and prefix-cache availability (RQ3).
+
+\subsubsection{RQ1: Can it learn?}
+\noindent\textbf{Learning from masking.} To determine how closely masking approximates learning from document-free executions, we compare adapters fitted with and without sampled document-free passes. Both configurations use accumulated ridge, with model-specific regularization settings. On classification tasks we measure both accuracy and divergence from the in-context label-scoring pass. On generation tasks we score the generated answers against task references.
+
+For the generation-transfer experiments, we first let the in-context model generate an answer. We then replay the query and the generated answer in a single forward pass, supplying the previously generated tokens as inputs at each position. This procedure, known as teacher forcing, lets us collect the features for all answer positions in parallel. In the timed request streams (RQ2), we instead record the attention inputs and outputs as the model generates its answer and compute the masked features from those records without replaying the answer through the model.
+
+\noindent\textbf{Matched offline fits.} On Gemma and Mistral, we fit the offline adapters using the same classification requests and in-context answers as the online learner.
+
+\noindent\textbf{Sensitivity to adapter rank and layer placement.} We refer to the adapter fitted by accumulated ridge with masking alone and no rank constraint as the dense adapter. To determine how much we can reduce the adapter's memory footprint without sacrificing accuracy, we approximate each fitted weight matrix using its leading singular values and corresponding singular vectors. On classification tasks, we evaluate ranks 4, 16, 64, 256 and 1024, retaining the intercept in each case. To vary placement independently of rank, we apply the untruncated adapter only in the first or last $k$ layers, varying $k$ from 1 layer to three quarters of the model's layers. When using half of the layers, we also test the middle half and the two alternating subsets (even or odd layers). We also evaluate layer subsets on generation tasks. Finally, on selected classification tasks and long-document GSM8K streams, we compare accumulated ridge with direct updates that constrain the rank during fitting. On GSM8K we compare direct fitting and post-fit truncation at the same rank and layer coverage.
+
+\subsubsection{RQ2: Is it cheaper?}
+\noindent\textbf{Paired request streams.} We serve the same 250 requests twice in identical order in PyTorch. A batch size of 1 allows us to measure GPU time per request and determine when the cumulative savings recover the cost of fitting. We evaluate concurrent serving separately in RQ3. One run keeps the document cached throughout. The other starts with the same cached document, fits the adapter while answering requests, and switches to adapter serving. The accumulated-ridge runs use the agreement rule in Section~3.1.3; the direct-update comparisons fix the switch at the same request. Timing begins after warm-up and prefix construction and includes answer generation, recording, fitting, switch checks and adapter activation. After the switch, the adapter and the in-context model may generate different answers to the same question. Since both runs generate answers to completion, differences in answer length contribute to the measured GPU time. (For the timing protocol, see Appendix~\ref{app:timed}.)
+
+We time accumulated ridge on Mistral and Qwen. On Mistral we also vary the rank and number of layers fitted by direct updates. In the masking-only run, we perform the same switch checks without using their results to update the adapter. For each pair we compare total GPU time and score both runs on the same applicable post-switch questions. We define the break-even point as the first request after the switch at which cumulative GPU time falls to or below that of the cached baseline and remains there for the rest of the stream.
+
+\subsubsection{RQ3: Is it cheaper in a realistic setting?}
+\label{sec:costmodel}
+\noindent\textbf{Serving under load.} To study how concurrency and cache eviction affect serving costs on Mistral in vLLM, we first vary the number of concurrent requests sharing a single document. We then hold concurrency fixed and rotate distinct documents through the cache. Each request generates 128 tokens, so dividing 128 by aggregate throughput in tokens per second gives GPU seconds per request. We measure this cost with the document cached, with prefix caching disabled, and with an adapter in place of the document. For each document length, we also compare the VRAM occupied by the cached prefix with that occupied by the fitted adapter. To measure throughput, we use rank-256 LoRA adapters with randomly initialized weights in the first 20 layers. Since each request generates a fixed number of tokens, the computational cost of applying the adapter depends on its dimensions and layer placement rather than the learned weight values. (For answer quality with fitted adapters, see Table~\ref{tab:engine-quality} in Appendix~\ref{app:concurrent}.)
+
+\noindent\textbf{Fitting under load.} To measure how much fitting slows a batch, we run the direct update inside vLLM while it serves requests for one document. The engine buffers token rows during decoding and applies Equation~\ref{eq:direct} between decoding steps. We compare its throughput with that of a separate group of requests for the same document served with recording disabled. After a preset number of requests we merge the adapter and score it on held-out questions.
+
+\noindent\textbf{Serving cost under two cache-reuse scenarios.} \citet[Section~3.2, Figure~4]{wang2025kvcache} report the fraction of KV-cache blocks that could be reused with unlimited cache capacity: 62\% in their consumer-facing trace (Trace A) and 54\% in their business API trace (Trace B). The business trace includes repeated system prompts across single-turn requests, much like the documents shared across requests in our experiments.
+
+At each document length, we measured the cost of serving a request with the entire prefix cached ($c_{\mathrm{hit}}$), with caching disabled ($c_{\mathrm{miss}}$), and with a randomly initialized adapter of the same rank and layer placement as the fitted adapter ($c_{\mathrm{adp}}$). We approximate partial reuse by assigning a fraction $h$ of requests the full-prefix hit cost and the remainder the cache-disabled cost. This gives a mean in-context cost $c_{\mathrm{ctx}}=h\,c_{\mathrm{hit}}+(1-h)c_{\mathrm{miss}}$. We use the block hit rates reported by \citet{wang2025kvcache} as estimates of the full-prefix hit share, setting $h=0.62$ for Trace A and $h=0.54$ for Trace B. Document length, output length and concurrency come from our vLLM runs.
+
+Both accumulated-ridge runs switched to adapter serving after 70 requests. Assuming the same switch point, a document used for 250 requests spends 28\% of its lifetime in fitting, compared with 7\% for 1,000 requests. The first case matches the length of our timed streams. We expect a fixed system prompt in a high-volume API to serve considerably more than 1,000 requests. \citet[Section~3.2]{wang2025kvcache} describe applications that hardcode system prompts and report API submission rates above 10 requests per second. At 10 requests per second, an application that uses the same prompt throughout would reach 1,000 requests in 100 seconds.
+
+In a separate vLLM experiment with a warm prefix, retaining the recording operations in the captured CUDA graph increased the time per decoding step from 20.9 to 22.3~ms at concurrency 1 and from 29.0 to 31.2~ms at concurrency 32, even with fitting disabled. We therefore model a 7\% overhead throughout the document's lifetime when all requests use the same recording graph.
+
+\noindent\textbf{Requests to break even.} Each later request saves $c_{\mathrm{ctx}}-c_{\mathrm{adp}}$ in GPU time. Let $L_{t_{\mathrm{switch}}}$ be the additional GPU time spent learning through the last in-context request, including recording, probes, fitting and activation. Let $n_{\mathrm{be}}$ denote the number of additional requests needed after switching to adapter serving to recover the GPU time spent learning. Assuming constant serving rates and $c_{\mathrm{ctx}}>c_{\mathrm{adp}}$, we obtain
+\begin{equation}
+ n_{\mathrm{be}} = \left\lceil\frac{L_{t_{\mathrm{switch}}}}{c_{\mathrm{ctx}}-c_{\mathrm{adp}}}\right\rceil.
+ \label{eq:breakeven}
+\end{equation}
+The service thus breaks even at request $t_{\mathrm{switch}}+n_{\mathrm{be}}$.
+
+To estimate the cost of recording alone, we measure the mean additional GPU time $c_{\mathrm{rec}}$ spent recording attention features during prefill per request. Recording $n$ requests therefore incurs an estimated learning cost of $L_{t_{\mathrm{switch}}}=n\,c_{\mathrm{rec}}$.
+
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\makeatletter
+\newcommand{\rqheading}{\@startsection{subsection}{2}{\z@}
+  {-1ex plus -.4ex minus -.2ex}{.5ex plus .2ex}
+  {\normalfont\normalsize\bfseries\raggedright}}
+\makeatother
+\section{Results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_learning_curves.pdf}
+\caption{Held-out performance relative to the same model with the document in context (horizontal line at zero). Each curve starts with the model answering without the document. After 50 requests with masking alone, Mistral's absolute accuracy gap is at most 1.4\% on classification and GSM8K. Its ROUGE-L gap is at most 0.8 points on CommonGen and written instructions. For classification, ``End'' denotes the final checkpoint of each task, since stream lengths vary.}
+\label{fig:gencurves}
+\end{figure*}
+
+\rqheading{RQ1: Learning from serving passes recovers most of the in-context classification accuracy}
+
+\subsubsection*{Learning from attention masking alone}
+\noindent\textbf{Classification.} For the single-task comparison we use the same draw of demonstrations and requests as in the offline experiments (draw 42). With masking alone, Gemma reaches 77.3\% accuracy and Mistral 77.5\%, both within 2 percentage points of their in-context accuracy (Table~\ref{tab:class}). Qwen reaches 77.9\% accuracy with masking alone, compared with 81.5\% with the document. With different regularization and a document-free pass on roughly 10\% of requests, accuracy rises to 80.7\%.
+
+\begin{table*}[t]
+\centering
+\caption{End-of-stream classification accuracy (\%) $\uparrow$ and teacher-to-student KL $\downarrow$. We ran all single-task methods, including our implementation of Attention-Patching \citep{woo2026learn}, on the same requests from draw 42. We used the in-context model's answers in place of gold labels for all fits. Among the fits evaluated for each model, online fitting with sampled document-free passes achieves the lowest single-task KL. Mixed-task results average over all complete draws (2 for Gemma and Qwen, 1 for Mistral).}
+\label{tab:class}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lccccc}
+\toprule
+ & & \multicolumn{2}{c}{Mix 1} & \multicolumn{2}{c}{Mix 2} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Method & Single task & With demos & Without demos & With demos & Without demos \\
+\midrule
+\multicolumn{6}{l}{\textbf{Gemma}} \\
+In-context (baseline) & 78.9 / 0.000 & 89.8 / 0.000 & 81.4 / 0.000 & 75.6 / 0.000 & 82.4 / 0.000 \\
+Zero-shot (no document) & 69.1 / 1.480 & 79.3 / 1.941 & 76.7 / 0.950 & 63.7 / 1.294 & 73.8 / 1.000 \\
+Masking only (ours) & 77.3 / 0.085 & 86.5 / 0.099 & 78.7 / 0.057 & 72.1 / 0.090 & 81.1 / 0.084 \\
+With document-free passes (ours) & 79.1 / \textbf{0.054} & \textbf{88.0} / \textbf{0.065} & \textbf{82.2} / \textbf{0.030} & \textbf{74.3} / \textbf{0.053} & \textbf{81.6} / \textbf{0.051} \\
+\cmidrule(lr){1-2}
+Attention-Patching & 78.3 / 0.070 & & & & \\
+Block replay, 1 pass & 79.1 / 0.057 & & & & \\
+End-to-end, 1 pass & \textbf{80.3} / 0.198 & & & & \\
+\midrule
+\multicolumn{6}{l}{\textbf{Qwen}} \\
+In-context (baseline) & 81.5 / 0.000 & 89.8 / 0.000 & 86.4 / 0.000 & 77.8 / 0.000 & 88.2 / 0.000 \\
+Zero-shot (no document) & 76.5 / 2.209 & 85.3 / 2.658 & 81.1 / 0.836 & 75.0 / 1.436 & 84.5 / 0.943 \\
+Masking only (ours) & 77.9 / 0.686 & \textbf{85.7} / 0.868 & \textbf{85.2} / \textbf{0.188} & 76.7 / 0.393 & \textbf{86.9} / \textbf{0.355} \\
+With document-free passes (ours) & \textbf{80.7} / \textbf{0.326} & 85.5 / \textbf{0.400} & 84.9 / 0.268 & \textbf{76.8} / \textbf{0.334} & 85.0 / 0.483 \\
+\midrule
+\multicolumn{6}{l}{\textbf{Mistral}} \\
+In-context (baseline) & 79.0 / 0.000 & 84.9 / 0.000 & 84.7 / 0.000 & 75.2 / 0.000 & 81.0 / 0.000 \\
+Zero-shot (no document) & 66.8 / 1.550 & 75.1 / 2.067 & 70.9 / 1.548 & 67.7 / 1.447 & 72.5 / 1.683 \\
+Masking only (ours) & 77.5 / 0.092 & 85.1 / 0.096 & 84.2 / 0.057 & \textbf{75.0} / 0.122 & \textbf{81.5} / 0.160 \\
+With document-free passes (ours) & 78.1 / \textbf{0.035} & \textbf{85.8} / \textbf{0.037} & \textbf{84.4} / \textbf{0.033} & \textbf{75.0} / \textbf{0.046} & 81.2 / \textbf{0.059} \\
+\cmidrule(lr){1-2}
+Attention-Patching & 78.6 / 0.039 & & & & \\
+Block replay, 1 pass & \textbf{79.1} / 0.036 & & & & \\
+End-to-end, 1 pass & 70.2 / 0.447 & & & & \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The classification curves in Figure~\ref{fig:gencurves} average over both complete draws for Gemma and Qwen and use draw 42 for Mistral. (For results by draw, see Table~\ref{tab:draw} in Appendix~\ref{sec:classification}.) With masking alone, Gemma's accuracy rises from 69.1\% to 75.0\% after 10 requests and reaches 77.2\% after 100, close to its final accuracy of 77.3\%. With sampled document-free passes, Qwen's accuracy initially falls from 76.5\% to 70.7\% before recovering to 81.4\% by the end of the stream.
+
+We also tested rank-256 direct updates on 3 of the 12 classification tasks with Mistral-7B: TREC, CommonsenseQA and SST-2. With a document-free pass on roughly 10\% of requests, mean accuracy reached 80.9\% after 50 requests per task and 81.2\% after 250. By the end of the streams (450--550 requests per task), accuracy reached 81.6\%, compared with 81.9\% with the document in context.
+
+On both mixed-task documents, masking alone reduces divergence from the in-context predictions of all 3 models, even on tasks without demonstrations in the document. Requests from these tasks also contribute to fitting the adapter. We evaluate each task on previously unseen questions.
+
+Both baselines also achieve higher accuracy on some mixed-task documents. The single-task results average over all 12 tasks, whereas each mixed-task column covers a different subset, preventing a direct comparison of absolute accuracy.
+
+\noindent\textbf{Generation.} After 50 requests, Mistral approaches its in-context performance on both GSM8K and CommonGen with masking alone (Figure~\ref{fig:gencurves}). On GSM8K, Qwen reaches 59.7\% accuracy with masking alone and 80.7\% with sampled document-free passes by the end of the stream, compared with 86.3\% in context. Qwen's CommonGen score with sampled document-free passes initially falls below the no-document baseline before reaching the in-context score. On written instructions, Gemma's masking-only fit already exceeds the in-context model's mean ROUGE-L at 50 requests. On the same instruction tasks, Qwen falls short of the in-context ROUGE-L score with masking alone and matches it with sampled document-free passes. (For end-of-stream scores and 95\% confidence intervals on score differences, see Tables~\ref{tab:gen} and~\ref{tab:ci} in Appendix~\ref{app:gen}.)
+
+\noindent\textbf{Factual questions.} On SQuAD, we fit an adapter for each article using a subset of its questions and evaluate it on the remaining questions. Without the article, Gemma achieves a token F1 of 0.220. Fitting an adapter with masking alone improves this to 0.252, well below the 0.652 achieved with the article in context. We see a similar improvement on Mistral, from 0.180 to 0.204, compared with 0.374 in context. Neither model benefits from additional document-free passes. (For results on questions about the same and different articles, see Table~\ref{tab:squad} in Appendix~\ref{app:squad}.)
+
+\subsubsection*{Online distillation approaches the accuracy of offline fitting}
+Attention-Patching \citep{woo2026learn} and our method both fit a correction to each attention output projection by ridge regression. Attention-Patching obtains the input to each projection by rerunning the request without the document once for every layer being fitted. To enable online learning from a single forward pass, we approximate these inputs by masking the document tokens in the attention computation already performed during serving. With masking alone, we reach 77.3\% accuracy on Gemma and 77.5\% on Mistral, compared with 78.3\% and 78.6\% for Attention-Patching (Table~\ref{tab:class}).
+
+Using the same logged requests and teacher answers, block replay raises classification accuracy from 77.3\% with masking alone to 79.1\% on Gemma and from 77.5\% to 79.1\% on Mistral. It also reduces teacher-to-student KL on both models. End-to-end distillation gives the highest accuracy on Gemma but more than doubles KL relative to masking alone; on Mistral it performs worse on both measures.
+
+\subsubsection*{Rank 256 keeps the absolute accuracy gap within 1\%}
+At rank 256, the absolute difference in mean classification accuracy from the dense fit is at most 1\% on all 3 models (Figure~\ref{fig:rank}). Further truncation costs Gemma the most accuracy; Qwen stays close to its dense fit even at rank 4 on the 6 tasks tested. (For all ranks and layer placements, see Table~\ref{tab:rank} in Appendix~\ref{app:rank}.)
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.90\columnwidth]{figures/fig_rank_sweep.pdf}
+\caption{Classification accuracy by adapter rank and layer placement using masking alone (draw 42, 12 tasks for Gemma and 6 each for Qwen and Mistral). At rank 256, accuracy remains within 1\% of the dense fit across all 3 models. Gemma and Mistral are more sensitive to layer placement than Qwen.}
+\label{fig:rank}
+\end{figure}
+
+To reduce the computational cost of adapter serving, we investigated whether the adapter could be applied to fewer layers without sacrificing accuracy. Since a correction applied in an early layer also influences the computation in subsequent layers, we expected layer placement to matter. On Mistral, applying the adapter in the first 16 layers retains 74.0\% classification accuracy, compared with 75.7\% across all 32 layers and 63.7\% in the last 16 layers (Figure~\ref{fig:rank}, bottom). Qwen's accuracy varies little across the placements tested. On both Gemma and Mistral, applying the adapter in the first three quarters of the layers nearly matches all-layer accuracy, although the predictions diverge more from the teacher's.
+
+On one Mistral GSM8K stream, we compared two ways to fit a rank-256 adapter. Fitting a dense adapter and then truncating it gave 42\% accuracy on the held-out questions. Fitting at rank 256 from the start gave 26--38\% accuracy across 3 update settings. Both fits used masking alone and all 32 layers, and both were evaluated without an intercept.
+
+\rqheading{RQ2: Online context distillation saves 16--25\% of GPU time over 250 requests}
+
+\label{sec:cost}
+
+\noindent\textbf{Paired request streams.} Both Mistral and Qwen switched to adapter serving after request 70. At that point the online runs were about 25 seconds behind the cached runs. Mistral recovered that time 10 requests later and Qwen 15 requests later (Figure~\ref{fig:timed}). By request 250, accumulated ridge had saved 19.2\% of total GPU time on Mistral and 25.3\% on Qwen (Table~\ref{tab:stream-time}). The reduction in post-switch accuracy was greater on Qwen, from 95.1\% to 87.5\%, than on Mistral, from 50.0\% to 48.6\%. Both models used the document-free switch checks for learning. When we excluded these checks from fitting, Mistral still switched after 70 requests, but its post-switch accuracy fell to 44.4\%.
+
+\begin{table}[!htb]
+\centering
+\caption{Paired GSM8K streams served one request at a time on 1 L40S. GPU time and token counts cover all 250 requests. We count requests to break even after the switch at request 70 and score the 144 subsequent arithmetic questions. Direct updates to the first 20 layers break even after 3 requests.}
+\label{tab:stream-time}
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Mistral}} & \textbf{Qwen}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-5}
+ & Ridge & Direct & Direct & Ridge\\
+ & & $r{=}256$ & $r{=}128$ & \\
+ & & $L{=}20$ & $L{=}32$ & \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{GPU time (s)}}\\
+Cached & 1,782 & 1,781 & 1,784 & 1,532\\
+Online & 1,439 & 1,347 & 1,496 & 1,144\\
+Saved & \textbf{19.2\%} & \textbf{24.4\%} & \textbf{16.1\%} & \textbf{25.3\%}\\
+\midrule
+Requests to break even & 10 & 3 & 9 & 15\\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Generated tokens}}\\
+Cached & 26,881 & 26,881 & 26,881 & 30,309\\
+Online & 28,689 & 27,080 & 30,292 & 33,667\\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Accuracy (\%)}}\\
+Cached & 50.0 & 50.0 & 50.0 & 95.1\\
+Online & 48.6 & 46.5 & 38.2 & 87.5\\
+Change (points) & $-1.4$ & $-3.5$ & $-11.8$ & $-7.6$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_timed_stream.pdf}
+\caption{Cumulative GPU time saved by accumulated ridge relative to serving the cached document on the same requests. Mistral and Qwen switch to adapter serving after 70 requests. Mistral recovers the additional GPU time spent learning after another 10 requests and Qwen after another 15.}
+\label{fig:timed}
+\end{figure}
+
+On Mistral, accumulated ridge requires 4.00~GiB to store the regression statistics across all 32 layers. Since each request updates the same matrix sums, memory usage remains constant regardless of document length or the number of requests processed. Direct updates reduce the learning state to 128--160~MiB. Of the two direct fits, the rank-256 adapter on the first 20 layers came closer to the accuracy of accumulated ridge. Both direct runs used a preset switch after request 70. All 4 online runs generated more tokens than their cached counterparts, despite using less GPU time (Table~\ref{tab:stream-time}).
+
+Recording and updating Mistral's rank-256 adapter added 4.5~s of GPU time across the 70 GSM8K requests served before the switch. We fitted both offline methods on the same logged requests using single-precision PyTorch on a second L40S. Attention-Patching took 410~s and reached 47\% accuracy on 100 held-out questions. Training a rank-256 LoRA adapter by backpropagation in the first 20 layers took 194~s and reached 39\% accuracy.
+
+\rqheading{RQ3: Replacing cached prefixes reduces per-document VRAM and improves throughput under load}
+
+\noindent\textbf{Serving under load.} When serving one request at a time, Mistral consumes nearly the same GPU time with either the cached document or the adapter (Table~\ref{tab:engine-load}). At 64 concurrent requests the adapter saves 26.6\% of GPU time per request at 4K and 46.9\% at 8K. We measured throughput using randomly initialized adapters with the same rank and layer placement as the fitted Mistral adapters. (For throughput and GPU time per request, see Table~\ref{tab:engine-throughput} in Appendix~\ref{app:concurrent}.)
+
+\begin{table}[!htb]
+\centering
+\caption{GPU time saved per request by serving a Mistral-7B adapter in vLLM on 1 L40S, generating 128 tokens per request. The 100\% column compares against a permanently cached prefix. The 62\% and 54\% projections assume full-prefix hit shares corresponding to the ideal KV-cache block hit rates reported by \citet[Figure~4]{wang2025kvcache} for two production traces.}
+\label{tab:engine-load}
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{GPU time saved by adapter} \\
+\cmidrule(l){3-5}
+Document & Concurrency & 100\% hit & 62\% hit & 54\% hit \\
+\midrule
+4K & 1  & $-3.6$\% & 0.4\% & 1.2\% \\
+   & 16 & 7.1\% & 44.5\% & 48.9\% \\
+   & 64 & 26.6\% & \textbf{75.5\%} & \textbf{78.5\%} \\
+\midrule
+8K & 1  & 2.8\% & 11.3\% & 12.9\% \\
+   & 16 & 20.4\% & 67.1\% & 70.7\% \\
+   & 64 & 46.9\% & \textbf{88.3\%} & \textbf{90.0\%} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Increasing the number of 4K documents in rotation from 48 to 64 exceeds the available prefix-cache capacity. The cache hit rate falls from 97.8\% to 1.8\%, reducing throughput from 951 to 249~tokens/s. Over the same interval, adapter throughput falls from 1,895 to 1,803~tokens/s (Figure~\ref{fig:engine}). The KV-cache occupies approximately 488~MiB per document at 4K and 1,019~MiB at 8K. Replacing the cached prefix with an 80~MiB adapter reduces memory use per document by 84\% at 4K and 92\% at 8K. At 8K, 32 documents already exceed the capacity of the prefix cache.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig_engine.pdf}
+\caption{Mistral-7B in vLLM on 1 L40S with 64 concurrent requests, each generating 128 tokens. The prefix cache holds approximately 51 documents of 4K tokens each. Increasing the number of documents from 48 to 64 raises mean time to first token from 0.43 to 8.69~s with prefix caching and from 0.21 to 0.22~s with LoRA adapters.}
+\label{fig:engine}
+\end{figure*}
+
+\noindent\textbf{Fitting under load.} At 16 concurrent requests, vLLM generated 285.7 tokens/s while fitting the adapter on 70 requests, compared with 296.5 tokens/s on a separate set of 70 requests with the same document and recording disabled, a reduction of 3.6\%. This corresponds to 3.8\% more GPU time per generated token. A run with 125 requests showed a 10\% difference in throughput. After the preset switch, the fitted adapters reached 39--42\% accuracy on held-out GSM8K questions, compared with 56\% with the document and 16\% without it.
+
+\noindent\textbf{Serving cost under two cache-reuse scenarios.} At 4K and 64 concurrent requests, the adapter saves 26.6\% of GPU time per request against a permanently cached prefix. Assuming full-prefix cache hits on 62\% of requests and prefill on the remaining 38\%, we project savings of 75.5\%. At a 54\% hit rate, projected savings increase to 78.5\% (Table~\ref{tab:engine-load}). A miss costs more at 8K because the engine must prefill a longer document. With recording enabled throughout and a switch after 70 requests, the projected savings over 250 requests are 51--54\% at 4K and 61--62\% at 8K. Over 1,000 requests they rise to 68--71\% at 4K and 81--83\% at 8K.
+
+\noindent\textbf{Requests to break even.} For a 2,048-token document at batch size 1, recording 100 requests paid for itself after 3--4 further requests when the prefix was uncached, compared with 81--364 when it remained cached. These estimates cover prefill only. (For prefill latency and break-even estimates by model, see Table~\ref{tab:cost}.) We have yet to measure the break-even point when the engine serves requests for several documents concurrently.
+
+\section{Discussion}
+\subsection{When Does Online Context Distillation Pay Off?}
+When the adapter agrees sufficiently often with the in-context model on recent checks, the service begins answering subsequent requests without the document. Whether that decision pays off depends on how often the document is used again before it changes. If the cache evicts a long document between requests, each subsequent request served by the adapter saves the cost of prefilling the document. When the document remains cached, more requests are needed to recover the cost of fitting.
+
+Agreement on individual tokens does not guarantee that the generated answers will be equally accurate. On the paired arithmetic streams, Mistral and Qwen met the same agreement threshold, yet Qwen lost more accuracy after the switch. For applications requiring exact arithmetic answers, the loss in accuracy may outweigh even substantial savings in GPU time.
+
+\subsection{Threats to Validity}
+\noindent\textbf{Transfer to new queries.} When the document contains worked examples, each new request provides another opportunity to learn the procedure demonstrated by those examples. When the document contains factual information, successive requests may concern entirely different facts.
+
+In our article-grouped SQuAD experiment, only 94 of the 349 held-out questions (26.9\%) shared a normalized reference answer with a fitting question about the same article. Even after fitting on as many as 130 questions about an article, the adapter may have had few opportunities to learn the facts needed to answer subsequent questions. In a separate experiment on one article, fitting on 254 generated questions in place of the original questions also recovered only part of the benefit of reading the article (Appendix~\ref{app:squad}).
+
+Whether this limitation arises primarily from insufficient exposure to individual facts or from the capacity of the adapter remains unclear. Varying the number of differently phrased questions about each fact independently of adapter rank would help distinguish these explanations. Agreement on recent requests tells us little about whether the adapter has learned facts or instructions that those requests never required, making it difficult to determine when to switch to adapter serving.
+
+\noindent\textbf{Evidence for single-pass learning.} On classification tasks, the pass that scored the labels also supplied the features used for masking. For the generation-transfer curves, we replayed the query and its generated answer in a separate forward pass using teacher forcing. In the timed streams, we collected the same features as the model generated its answer. The classification fits with document-free passes also used different regularization from the masking-only fits, so the accuracy difference cannot be attributed to the sampled passes alone.
+
+\noindent\textbf{Serving workloads.} The paired PyTorch streams measure the time to answer the same requests at batch size 1. Since the answers can differ in length, the saving includes changes in the number of tokens generated. Under concurrent load, we measured learning on a single document with a preset switch. In the cache-pressure experiments, we rotated between distinct adapter identifiers that shared the same weights. The quality of the reduced adapter used in the 8K throughput measurement remains untested. Our single-document vLLM prototype also required 5.9--6.7~s to recapture the CUDA graph whenever recording was enabled or disabled. The same aggregate block hit rate can arise when many requests reuse part of a prefix or when fewer requests reuse an entire prefix. These patterns can have different prefill and batching costs, so the trace rates alone do not determine the savings on the provider's workload.
+
+\subsection{Future Work}
+Generating questions selectively about passages that earlier requests have not covered may improve factual recall at a lower computational cost than generating questions about the entire document. When a document describes several tasks, continued learning on one task may cause the adapter to forget what it learned on the others. Comparing direct low-rank updates with accumulated ridge under changing request distributions would help establish how susceptible each fitting rule is to catastrophic forgetting.
+
+Doc-to-LoRA combines adapters generated independently for different chunks of a document by summing their weight updates \citep{charakorn2026doctolora}. If adapters learned independently during serving can be combined in the same way, the service could add or remove individual documents without refitting the other adapters.
+
+Our implementation reuses vLLM's existing FlashAttention kernel \citep{dao2024flashattention2} to compute the masked attention output. This requires additional kernel calls during recording. Fusing the two computations directly into FlashAttention would allow us to obtain both outputs in a single pass over the keys and values, potentially reducing the recording overhead further. Our prototype recaptures the CUDA graph whenever recording is enabled or disabled. By capturing both graphs once at initialization, the engine could select the appropriate graph for each batch.
+
+\section*{Acknowledgments}
+The author thanks Timmy Ghiurau, Stephen David Miller, Tracy Shen and Manoj Acharya for their careful reading of earlier drafts and their constructive feedback on the experimental design, interpretation of results and presentation of the work.
+
+\section*{AI Disclosure Statement}
+The author used generative AI tools to refine experiments, edit code, extract results from run artifacts, review the literature, prepare figures, and draft and review the manuscript.
+
+
+\clearpage
+\setlength{\textfloatsep}{20pt plus 2pt minus 4pt}
+\setlength{\dbltextfloatsep}{20pt plus 2pt minus 4pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\section{Transfer Across Tasks and Models}
+\label{app:transfer}
+\subsection{Classification and Matched Offline Fits}
+\label{sec:classification}
+
+\paragraph{Protocol.}
+We use the 12 classification task families evaluated by \citet{woo2026learn}, with ARC-Easy as the science task. We divide each training split into disjoint sets of demonstrations, calibration queries, validation queries and additional requests for the stream. Each task contributes up to 25 calibration queries per class and up to 400 additional requests. With masking alone, we shuffle the requests and process each one once. We draw the test queries from the evaluation split.
+
+Each mixed-task document contains demonstrations for 4 tasks. We interleave requests from these tasks with requests from 3 others and use all 7 tasks to fit the adapter. We can then measure how the adapter affects performance on tasks that appear in the request stream but have no demonstrations in the document.
+
+For each test query, we predict the label whose token has the highest score. We compute teacher-to-student KL over the full next-token distribution. Table~\ref{tab:class} averages single-task scores over 12 tasks on draw 42. For mixed documents we average over queries separately for tasks with and without demonstrations, then over complete draws. For Gemma and Qwen, we vary the demonstrations and request streams across 2 draws while keeping the test split fixed. We shuffle each document's stream once per draw. Mistral has 1 complete draw. On the second draw, Mistral reaches 78.5\% accuracy with masking alone and 80.4\% in context (Table~\ref{tab:draw}).
+
+\paragraph{Classification tasks and streams.}
+The single-task documents cover AG News, SST-2, TREC, CommonsenseQA, PIQA, SST-5, MR, MRPC, CB, COPA, CREAK and ARC-Easy. We use up to 5 demonstrations per class. Mix 1 contains demonstrations for SST-2, TREC, COPA and CREAK. Its request stream also includes MR, PIQA and AG News. Mix 2 contains demonstrations for SST-5, PIQA, MR and CREAK. Its stream also includes SST-2, COPA and CommonsenseQA.
+
+We fit on at most 1,000 requests per document and evaluate on up to 500 queries per single-task document or 150 per task in a mixed document. Although fitting and test queries come from separate splits, some prompts have identical text. Across the single-task documents, we found 2 distinct prompts in both sets on draw 42 and 1 on draw 43.
+
+\paragraph{Regularization and sampling.}
+For Gemma, we use $(\rho,\lambda)=(0.03,1000)$ with masking alone and $(0.003,1000)$ with sampled document-free passes. The corresponding settings are $(0.1,100)$ and $(0.0003,10)$ for Qwen, and $(0.03,100)$ and $(0.0003,100)$ for Mistral. Since we also change the regularization, we cannot attribute differences in accuracy to the additional passes alone. The sampling rate specifies the probability of a document-free pass on each request, so the number of passes varies across streams. Table~\ref{tab:draw} compares the draws and reports Mistral's second draw separately.
+
+\paragraph{How the settings were chosen.}
+For classification, we give the position predicting the answer the combined weight of the other query positions, with a minimum weight of 1. All layers use $\gamma=v_L(\rho+\lambda/N)$, where $v_L$ is the mean centered feature variance in the last layer, with a small numerical floor. The $\lambda/N$ term increases regularization early in the stream. When sampling document-free passes, we update the adapter every 25 requests.
+
+We chose the ridge parameters on the first classification draw and reused them on the second. For generation, the settings were fixed before running the benchmarks. Within each fitting sequence the request positions and generated positions receive equal total weight.
+
+\begin{table*}[t]
+\centering
+\caption{Single-task classification accuracy (\%) $\uparrow$ and teacher-to-student KL $\downarrow$ by draw. On Mistral, we completed draw 43 for all 12 tasks with masking alone and for the first 6 tasks with sampled document-free passes. We report draw 42 on the same 6 tasks for comparison.}
+\label{tab:draw}
+\begin{tabular}{@{}lrcccc@{}}
+\toprule
+Model / Draw & Tasks & Zero-shot & Masking only & With document-free passes & In-context \\
+\midrule
+Gemma 42   & 12 & 69.1 / 1.480 & 77.3 / 0.085 & 79.1 / 0.054 & 78.9 / 0.000 \\
+Gemma 43   & 12 & 69.1 / 1.500 & 77.2 / 0.080 & 76.8 / 0.050 & 78.0 / 0.000 \\
+Qwen 42    & 12 & 76.5 / 2.209 & 77.9 / 0.686 & 80.7 / 0.326 & 81.5 / 0.000 \\
+Qwen 43    & 12 & 76.5 / 1.991 & 77.6 / 0.700 & 82.2 / 0.370 & 82.2 / 0.000 \\
+Mistral 42 & 12 & 66.8 / 1.550 & 77.5 / 0.092 & 78.1 / 0.035 & 79.0 / 0.000 \\
+Mistral 42, matched subset & 6 & 62.1 / 1.848 & 77.8 / 0.078 & 77.2 / 0.038 & 76.6 / 0.000 \\
+Mistral 43, first 6 tasks & 6 & 62.1 / 1.862 & 77.9 / 0.071 & 78.1 / 0.035 & 78.7 / 0.000 \\
+Mistral 43 & 12 & 66.8 / 1.536 & 78.5 / 0.075 & -- & 80.4 / 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Matched offline fits.} For Gemma and Mistral, the online and offline fits in the single-task column of Table~\ref{tab:class} use the same 135--550 queries per task on draw 42, with the in-context model's answer token as the target. Attention-Patching runs each query without the document once per fitted layer, using full patch strength. Block replay trains rank-32 updates to the attention and MLP matrices by backpropagating through each isolated block. End-to-end distillation trains updates of the same shape by matching the output distribution with a full backward pass. Both gradient-based fits use 1 pass over the requests.
+
+\subsection{Generation from Demonstrations and Instructions}
+\label{app:gen}
+For GSM8K and CommonGen, we use 4 documents per task, each with a different set of training demonstrations \citep{cobbe2021training,lin2020commongen} and 150 held-out queries. Each stream interleaves 400 task queries with 66--100 unrelated questions. The curves in Figure~\ref{fig:gencurves} end at 250 requests; Table~\ref{tab:gen} reports scores after 466--500. For written instructions, both report scores at 300 requests. We score each CommonGen answer against all reference sentences and retain the highest ROUGE-L score. We omitted Gemma on GSM8K because the demonstrations lowered the model's accuracy in preliminary checks with both chat and plain-completion prompts.
+
+\begin{table*}[t]
+\centering
+\caption{End-of-stream generation scores for Figure~\ref{fig:gencurves}: accuracy (\%) for GSM8K and ROUGE-L on a 0--100 scale for CommonGen and written instructions. Dashes indicate configurations without a complete set of runs.}
+\label{tab:gen}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Task & Model & In-context (baseline) & No document & Masking only & With document-free passes \\
+\midrule
+GSM8K & Mistral & 49.0 & 19.5 & 49.5 & -- \\
+      & Qwen & 86.3 & 36.7 & 59.7 & 80.7 \\
+CommonGen & Gemma & 49.0 & 41.6 & 49.8 & 49.0 \\
+          & Mistral & 52.7 & 35.9 & 51.5 & -- \\
+          & Qwen & 49.1 & 45.6 & 44.6 & 49.9 \\
+Instructions & Gemma & 43.9 & 20.1 & 47.6 & 45.3 \\
+             & Mistral & 37.6 & 22.6 & 38.5 & 39.6 \\
+             & Qwen & 51.8 & 26.3 & 43.7 & 52.6 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Prompts.}
+We format GSM8K requests as ``Question: \ldots\textbackslash nAnswer:'' and CommonGen requests as ``Concepts: a, b, c\textbackslash nSentence:''. The GSM8K document contains 8 training problems in the same format, each with a worked solution ending in ``\#\#\#\# answer''. The CommonGen document contains 32 training examples. We place the demonstrations and request after the model's start token, separating them with blank lines and omitting the chat template.
+
+We use greedy decoding with a limit of 256 tokens for GSM8K and 48 for CommonGen. We truncate GSM8K responses at the next ``Question:'' and CommonGen responses at the first newline. For GSM8K, we take the number after the first ``\#\#\#\#'' as the answer. If the marker is absent, we take the last number in the response.
+
+\paragraph{Written instructions.} We use Super-NaturalInstructions test tasks 035, 1195, 957, 614, 670 and 418 \citep{wang2022super}, restricting inputs to at most 150 words. The definition opens the user turn, followed by a blank line and the input. We use greedy decoding with a limit of 64 tokens, 300 fitting inputs and 100 held-out inputs per task. We excluded task 1342 (review titles): the in-context models returned lists of titles, while the reference was a single title.
+
+\paragraph{Fitting settings.}
+Masking alone uses $\lambda=100$ and $\rho=0.03$ on Gemma and Mistral or $\rho=0.1$ on Qwen. The reported fits with sampled document-free passes use $\rho=0.0003$ and $\lambda=30$ on Gemma and Mistral or $\lambda=10$ on Qwen. We plot generation checkpoints only when a fit covers every document or task. For Mistral, we sampled document-free passes on only 1 of the 4 GSM8K documents.
+
+\paragraph{Intervals.}
+Table~\ref{tab:ci} reports paired bootstrap intervals for the difference in score between the fitted adapter without the document and the in-context model. For each document or instruction task, we resample the test items 2,000 times and score the saved answers from both models on each sample. The intervals reflect uncertainty from test-item sampling only. We keep the demonstrations and request order fixed.
+
+\begin{table}[t]
+\caption{Score differences from the in-context model with 95\% paired bootstrap intervals over 600 test items (150 per document or 100 per instruction task). Positive values favor the fitted adapter.}
+\label{tab:ci}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.7pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Benchmark, model & Arm & Diff. & 95\% interval \\
+\midrule
+GSM8K, Mistral & masking-only & $+0.5$ & $[-3.3, +4.2]$ \\
+GSM8K, Qwen & masking-only & $-26.7$ & $[-30.8, -22.5]$ \\
+GSM8K, Qwen & \shortstack[l]{With document-free\\passes} & $-5.7$ & $[-8.3, -2.8]$ \\
+CommonGen, Gemma & masking-only & $+0.8$ & $[-0.2, +1.8]$ \\
+CommonGen, Mistral & masking-only & $-1.2$ & $[-2.2, -0.3]$ \\
+CommonGen, Qwen & masking-only & $-4.5$ & $[-5.7, -3.3]$ \\
+CommonGen, Qwen & \shortstack[l]{With document-free\\passes} & $+0.8$ & $[-0.3, +1.8]$ \\
+\midrule
+Instructions, Gemma & masking-only & $+3.7$ & $[+2.7, +4.9]$ \\
+Instructions, Gemma & \shortstack[l]{With document-free\\passes} & $+1.4$ & $[+0.4, +2.4]$ \\
+Instructions, Mistral & masking-only & $+0.9$ & $[-0.3, +2.0]$ \\
+Instructions, Mistral & \shortstack[l]{With document-free\\passes} & $+2.0$ & $[+1.0, +2.9]$ \\
+Instructions, Qwen & masking-only & $-8.1$ & $[-9.5, -6.6]$ \\
+Instructions, Qwen & \shortstack[l]{With document-free\\passes} & $+0.8$ & $[-0.1, +1.7]$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Rank and Layer Ablations}
+\label{app:rank}
+
+\begin{table}[t]
+\centering
+\caption{Mean classification accuracy (\%) and teacher-to-student KL by rank and layer placement (draw 42). We retain the intercept at every rank. For placement, we use the dense adapter and round layer counts down. Gemma uses $\lambda=100$.}
+\label{tab:rank}
+\small
+\setlength{\tabcolsep}{2pt}
+\spaceskip=1.6pt
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Fit & Gemma & Qwen & Mistral \\
+\midrule
+Dense, all layers & 77.7 / 0.085 & 76.0 / 0.629 & 75.7 / 0.111 \\
+Rank 4 & 63.5 / 0.944 & 75.0 / 0.891 & 68.9 / 0.692 \\
+Rank 16 & 70.5 / 0.366 & 76.4 / 0.724 & 73.9 / 0.188 \\
+Rank 64 & 74.3 / 0.180 & 75.8 / 0.676 & 73.4 / 0.139 \\
+Rank 256 & 76.8 / 0.103 & 76.2 / 0.634 & 75.7 / 0.109 \\
+Rank 1024 & 77.4 / 0.088 & 76.4 / 0.625 & 75.7 / 0.112 \\
+\midrule
+First 1 & 68.6 / 1.527 & 74.4 / 2.426 & 62.2 / 2.253 \\
+First 2 & 68.4 / 1.688 & 74.2 / 2.413 & 60.4 / 2.865 \\
+First 4 & 67.0 / 2.118 & 73.9 / 2.266 & 49.8 / 2.716 \\
+First 8 & 61.3 / 2.466 & 74.6 / 1.920 & 59.5 / 3.277 \\
+First half & 70.3 / 0.638 & 76.8 / 1.235 & 74.0 / 0.190 \\
+First three quarters & 77.6 / 0.193 & 76.9 / 0.787 & 75.3 / 0.143 \\
+\midrule
+Last 1 & 69.0 / 1.476 & 74.0 / 2.321 & 61.8 / 1.738 \\
+Last 2 & 69.1 / 1.449 & 73.8 / 2.204 & 61.7 / 1.645 \\
+Last 4 & 63.1 / 1.517 & 74.1 / 2.177 & 61.5 / 1.629 \\
+Last 8 & 62.1 / 1.444 & 74.3 / 2.055 & 62.4 / 1.574 \\
+Last half & 64.6 / 0.856 & 75.3 / 1.008 & 63.7 / 1.234 \\
+Last three quarters & 67.4 / 0.658 & 77.0 / 0.698 & 68.7 / 0.586 \\
+\midrule
+Middle half & 72.0 / 0.421 & 77.4 / 0.921 & 69.0 / 0.622 \\
+Even layers & 68.6 / 0.649 & 75.5 / 0.994 & 64.0 / 1.023 \\
+Odd layers & 72.4 / 0.625 & 76.0 / 1.402 & 69.7 / 0.767 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:rank} reports the full rank and layer sweeps for the classification tasks in Figure~\ref{fig:rank}. For Qwen and Mistral, we average over 6 of the 12 tasks in the main classification experiment: AG News, SST-2, TREC, CommonsenseQA, PIQA and CB.
+
+On one GSM8K stream with a long document, we compared fitting Mistral's adapter directly at rank 256 with truncating a dense adapter to rank 256 after fitting. After 250 requests, we evaluated both adapters on the same 100 questions. Both covered all 32 layers and omitted the intercept at evaluation.
+
+On one Qwen GSM8K document, applying the masking-only adapter in the last 27 of 36 layers raised accuracy from 53.3\% to 68.7\% relative to using all layers. The same change lowered mean ROUGE-L on the 6 instruction tasks from 43.7 to 40.3.
+
+For Mistral, the classification streams ended after 550 requests on TREC, 525 on CommonsenseQA and 450 on SST-2. Across these 3 tasks, rank-256 direct updates with sampled document-free passes reached 81.6\% mean accuracy at the end of the streams, compared with 83.0\% for accumulated ridge with masking alone and 81.9\% with the document.
+
+\subsection{Article Question Answering}
+\label{app:squad}
+
+\noindent\textbf{Fitting on real questions.} We group SQuAD validation passages \citep{rajpurkar2016squad} by article and use the first passages of each article to form a document of up to 2,000 words. We fit the adapter on 70\% of the questions about those passages and hold out the remaining 30\%. We score each answer by its maximum normalized token F1 over the reference answers. Table~\ref{tab:squad} compares masking alone with masking and a 10\% probability of a document-free pass on each request. We also tested a 25\% sampling rate. At 25\%, the last available Mistral checkpoint for one article was at request 50 of 78. We exclude that article from all Mistral means to compare the same articles across configurations.
+
+On new questions about the same article, both models achieve higher F1 with masking than without the document or adapter, but their scores remain well below those obtained with the passages in the prompt (Table~\ref{tab:squad}). When the questions concern a different article, including the document lowers mean F1. Some of this loss persists when the adapter replaces the document.
+
+\begin{table}[t]
+\centering
+\caption{SQuAD token F1 ($\uparrow$) on questions about the article used for fitting (Article) and a different article (Other). Both fitting methods use in-context replay. We average over 12 articles for Gemma and the 8 articles evaluated with every method for Mistral.}
+\label{tab:squad}
+\small
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Model & Arm & Article F1 $\uparrow$ & Other F1 $\uparrow$ \\
+\midrule
+Gemma & In-context (baseline) & 0.652 & 0.129 \\
+      & No document & 0.220 & 0.194 \\
+      & Masking only & 0.252 & 0.148 \\
+      & \shortstack[l]{With document-free\\passes} & 0.200 & 0.100 \\
+\midrule
+Mistral & In-context (baseline) & 0.374 & 0.139 \\
+        & No document & 0.180 & 0.164 \\
+        & Masking only & 0.204 & 0.149 \\
+        & \shortstack[l]{With document-free\\passes} & 0.181 & 0.134 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{FP32 prefill latency in PyTorch for a 64-token query and a 2,048-token document at batch size 1. Dense denotes serving with the fitted adapter and Record the additional latency of recording during a cached forward pass. Excluding decoding, switch checks, solves and activation, we estimate that recovering the cost of recording 100 requests takes 3--4 further requests with an uncached document and 81--364 with a cached prefix.}
+\label{tab:cost}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Prefill latency (ms)} & \multicolumn{2}{c}{Further requests to break even} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Model & Cached & Uncached & Dense & Record & Cached prefix & Uncached prefix \\
+\midrule
+Gemma & 33.9 & 351.5 & 22.6 & 9.1 & 81 & 3 \\
+Qwen & 47.4 & 600.9 & 36.0 & 22.5 & 198 & 4 \\
+Mistral & 66.2 & 1081.2 & 58.9 & 26.5 & 364 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Across the 12 articles evaluated on Gemma, 4 of the 349 held-out questions also appeared in the fitting stream, ignoring capitalization and whitespace. Of the 349 questions, 94 (26.9\%) shared at least one normalized reference answer with a fitting question about the same article. Answer overlap provides an approximate measure of coverage, since different questions can have the same answer and the same fact can be expressed in different ways.
+
+\noindent\textbf{Fitting on generated questions.} For one article, we used Gemma to generate about 20 questions per passage. After removing duplicates, we fit the adapter on the 254 remaining questions and reserved all 163 original questions for evaluation. F1 was 0.162 without the article and 0.639 with it. With masking alone, F1 reached 0.296 after 100 requests and fell to 0.261 by the end of the stream. With sampled document-free passes, the final F1 was 0.281.
+
+\section{Serving Measurements}
+\label{app:details}
+\subsection{Timed Stream Protocol}
+\label{app:timed}
+We run both policies in PyTorch on 1 L40S, serving the same 250 requests in the same order. Timing begins after warm-up and construction of the cached document prefix (about 3,600--3,900 tokens). While the document is in context, hooks record the inputs and outputs of each attention layer during decoding. Once the model has generated its answer, we recompute attention once per layer over the tokens outside the document. This gives us the feature in Equation~\ref{eq:split} without materializing the attention weights.
+
+During fitting, we check the adapter without the document on every 10th request. For accumulated ridge, we switch when token agreement averages at least 0.9 over the last 5 checks with a fitted adapter. We include the time spent on these checks even when they serve only to determine when to switch. We score both policies on the same 144 post-switch arithmetic questions, allowing each model to generate its answers to completion.
+
+For accumulated ridge, we time recording, probing, solving the regression at each checkpoint and merging the final adapter. For direct updates, we include the time spent updating and activating the factors. We report the memory occupied by the statistics or factors retained across requests, excluding the base model and temporary workspace. We report the size of the deployed adapter separately from the size of the single-precision factors used during fitting.
+
+\paragraph{Fitting settings for Table~\ref{tab:stream-time}.}
+For accumulated ridge, we use $(\rho,\lambda)=(0.0003,30)$ on Mistral and $(0.0003,10)$ on Qwen and update the fit every 25 requests. Both ridge runs reached the agreement threshold at request 70, so we fixed the switch at that request for both direct-update runs. In each direct run, we perform a document-free pass on every 10th request during fitting and give the request and answer positions equal total weight.
+
+We initialize $P=0$ in each fitted layer. Once the buffer contains at least $r$ target rows from at least 5 requests, we take the leading $r$ right singular vectors of the buffered matrix as the fixed output basis $Q$. Updates to $P$ begin on the next forward pass used for fitting.
+
+For each request, we compute the variance of each masked feature coordinate in the last fitted layer and average these variances over the input width. We denote the running mean of these averages across requests by $v$. In Equation~\ref{eq:direct} the intercept coordinate is $\sqrt{v}$ and the damping is $10 d v$ for input width $d$. We store the factors in single precision and solve the linear system for each request in double precision. At the switch, we merge the weight correction in PyTorch and set the output bias from the fitted intercept. The plain LoRA export for vLLM omits the intercept.
+
+At batch size 1, recording increased GPU time by 1--2\% on the generation requests for which it was enabled. We use the separate prefill measurements in Table~\ref{tab:cost} to estimate how many requests are needed to recover the cost of recording alone.
+
+\newpage
+\subsection{Concurrent Serving and Cost Projection}
+\label{app:concurrent}
+In the 70-request vLLM run, throughput was 285.7 generated tokens/s during fitting and 296.5 tokens/s on the comparison requests. Between decoding steps, the engine updated the rank-256 adapter in the first 20 layers for every 256 rows it had buffered. These updates took 0.61~s in total. The engine retained 160~MiB of factors and a shared 336~MiB row buffer.
+
+\begin{table}[!htb]
+\centering
+\caption{Answer quality in vLLM with fitted rank-256 adapters. We report GSM8K accuracy (\%) for Mistral (first 20 layers) and CommonGen ROUGE-L (0--100) for Gemma (first 16 layers).}
+\label{tab:engine-quality}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Evaluation & \shortstack{In-context\\(baseline)} & \shortstack{No\\document} & Adapter \\
+\midrule
+GSM8K (1,390 tokens) & 55.3 & 14.0 & 48.0 \\
+GSM8K (3,905 tokens) & 53.0 & 15.0 & 39.0 \\
+CommonGen & 49.8 & 41.9 & 49.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\begin{table}[!htb]
+\centering
+\caption{Mistral-7B throughput and GPU time per request in vLLM 0.34 on 1 L40S. The bare model uses neither document nor adapter. We measured uncached throughput separately, using 192 requests at 4K and concurrency 64 versus 512 each for cached and adapter serving.}
+\label{tab:engine-throughput}
+\small
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\multicolumn{6}{c}{Throughput (generated tokens/s)}\\
+\midrule
+Length & Concurrency & Cached & Uncached & Adapter & Bare \\
+\midrule
+4K & 1  & 47.5 & 42.9 & 45.9 & 49.3 \\
+   & 16 & 636 & 229 & 684 & 728 \\
+   & 64 & 1,628 & 260 & 2,218 & 2,416 \\
+\midrule
+8K & 1  & 45.7 & 36.5 & 47.0 & 49.3 \\
+   & 16 & 559 & 118 & 702 & 725 \\
+   & 64 & 1,223 & 119 & 2,303 & 2,427 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\multicolumn{5}{c}{GPU time per request (ms)}\\
+\midrule
+Length & Concurrency & Cached & Uncached & Adapter \\
+\midrule
+4K & 1  & 2,693.3 & 2,980.6 & 2,790.4 \\
+   & 16 & 201.3 & 559.2 & 187.1 \\
+   & 64 & 78.6 & 492.3 & 57.7 \\
+\midrule
+8K & 1  & 2,800.6 & 3,507.0 & 2,722.3 \\
+   & 16 & 229.1 & 1,083.7 & 182.3 \\
+   & 64 & 104.7 & 1,080.0 & 55.6 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For Table~\ref{tab:engine-load}, dividing 128 by the unrounded throughput in Table~\ref{tab:engine-throughput} gives GPU seconds per request, not response latency. At assumed hit share $h$, the adapter saves $1-c_{\mathrm{adp}}/c_{\mathrm{ctx}}$, where $c_{\mathrm{ctx}}=h c_{\mathrm{hit}}+(1-h)c_{\mathrm{miss}}$. Over $N$ requests, fitting occupies a fraction $f=70/N$ (0.28 at 250 requests and 0.07 at 1,000). Applying the assumed 7\% recording overhead to the entire request cost gives a projected mean of $1.07[(1-f)c_{\mathrm{adp}}+f c_{\mathrm{ctx}}]$.
+
+\end{document}

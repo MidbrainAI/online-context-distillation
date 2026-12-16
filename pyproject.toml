@@ -1,0 +1,25 @@
+[project]
+name = "online-context-distillation"
+version = "0.4.0"
+requires-python = ">=3.11,<3.12"
+dependencies = []
+
+[dependency-groups]
+figures = ["matplotlib==3.10.7"]
+data = ["datasets>=3,<4", "huggingface-hub>=0.30,<1"]
+experiments = [
+    "torch==2.6.0",
+    "transformers==4.53.3",
+    "safetensors>=0.5",
+    "sentencepiece",
+    "protobuf",
+]
+engine = ["vllm==0.34.0", "aiohttp"]
+
+[tool.uv]
+package = false
+# vLLM requires different versions of PyTorch, Transformers and huggingface-hub.
+conflicts = [
+    [{ group = "engine" }, { group = "experiments" }],
+    [{ group = "engine" }, { group = "data" }],
+]

@@ -1,0 +1,431 @@
+\begin{thebibliography}{49}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ahn et~al.(2023)Ahn, Cheng, Daneshmand, and
+  Sra]{ahn2023preconditioned}
+Kwangjun Ahn, Xiang Cheng, Hadi Daneshmand, and Suvrit Sra.
+\newblock {Transformers Learn to Implement Preconditioned Gradient Descent for
+  In-Context Learning}.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+\newblock URL \url{https://neurips.cc/virtual/2023/poster/71931}.
+
+\bibitem[Aky{\"u}rek et~al.(2023)Aky{\"u}rek, Schuurmans, Andreas, Ma, and
+  Zhou]{akyurek2023what}
+Ekin Aky{\"u}rek, Dale Schuurmans, Jacob Andreas, Tengyu Ma, and Denny Zhou.
+\newblock What learning algorithm is in-context learning? investigations with
+  linear models.
+\newblock In \emph{The Eleventh International Conference on Learning
+  Representations}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2211.15661}.
+
+\bibitem[Askell et~al.(2021)Askell, Bai, Chen, Drain, Ganguli, Henighan, Jones,
+  Joseph, Mann, DasSarma, Elhage, Hatfield-Dodds, Hernandez, Kernion, Ndousse,
+  Olsson, Amodei, Brown, Clark, McCandlish, Olah, and
+  Kaplan]{askell2021general}
+Amanda Askell, Yuntao Bai, Anna Chen, Dawn Drain, Deep Ganguli, Tom Henighan,
+  Andy Jones, Nicholas Joseph, Ben Mann, Nova DasSarma, Nelson Elhage, Zac
+  Hatfield-Dodds, Danny Hernandez, Jackson Kernion, Kamal Ndousse, Catherine
+  Olsson, Dario Amodei, Tom Brown, Jack Clark, Sam McCandlish, Chris Olah, and
+  Jared Kaplan.
+\newblock A general language assistant as a laboratory for alignment, 2021.
+\newblock URL \url{https://arxiv.org/abs/2112.00861}.
+
+\bibitem[Azoury and Warmuth(1999)]{azoury1999relative}
+Katy~S. Azoury and Manfred~K. Warmuth.
+\newblock Relative loss bounds for on-line density estimation with the
+  exponential family of distributions.
+\newblock In \emph{Proceedings of the Fifteenth Conference on Uncertainty in
+  Artificial Intelligence}, pages 31--40, 1999.
+\newblock URL \url{https://arxiv.org/abs/1301.6677}.
+
+\bibitem[Bai et~al.(2023)Bai, Chen, Wang, Xiong, and Mei]{bai2023statisticians}
+Yu~Bai, Fan Chen, Huan Wang, Caiming Xiong, and Song Mei.
+\newblock {Transformers as Statisticians: Provable In-Context Learning with
+  In-Context Algorithm Selection}.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2306.04637}.
+
+\bibitem[Brown et~al.(2020)Brown, Mann, Ryder, Subbiah, Kaplan, Dhariwal,
+  Neelakantan, Shyam, Sastry, Askell, Agarwal, Herbert-Voss, Krueger, Henighan,
+  Child, Ramesh, Ziegler, Wu, Winter, Hesse, Chen, Sigler, Litwin, Gray, Chess,
+  Clark, Berner, McCandlish, Radford, Sutskever, and Amodei]{brown2020language}
+Tom~B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan,
+  Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda
+  Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan,
+  Rewon Child, Aditya Ramesh, Daniel~M. Ziegler, Jeffrey Wu, Clemens Winter,
+  Christopher Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray,
+  Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford,
+  Ilya Sutskever, and Dario Amodei.
+\newblock Language models are few-shot learners.
+\newblock In \emph{NeurIPS}, 2020.
+\newblock URL \url{https://arxiv.org/abs/2005.14165}.
+
+\bibitem[Charakorn et~al.(2026)Charakorn, Cetin, Uesaka, and
+  Lange]{charakorn2026doctolora}
+Rujikorn Charakorn, Edoardo Cetin, Shinnosuke Uesaka, and Robert~Tjarko Lange.
+\newblock Doc-to-{LoRA}: Learning to instantly internalize contexts.
+\newblock In \emph{ICML}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.15902}.
+
+\bibitem[Chen et~al.(2024)Chen, Zhao, and Zou]{chen2024multihead}
+Xingwu Chen, Lei Zhao, and Difan Zou.
+\newblock {How Transformers Utilize Multi-Head Attention in In-Context
+  Learning? A Case Study on Sparse Linear Regression}.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+\newblock URL \url{https://openreview.net/forum?id=fG8TukiXa5}.
+
+\bibitem[Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser,
+  Plappert, Tworek, Hilton, Nakano, Hesse, and Schulman]{cobbe2021training}
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz
+  Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano,
+  Christopher Hesse, and John Schulman.
+\newblock Training verifiers to solve math word problems, 2021.
+\newblock URL \url{https://arxiv.org/abs/2110.14168}.
+
+\bibitem[Dao(2024)]{dao2024flashattention2}
+Tri Dao.
+\newblock {FlashAttention-2}: Faster attention with better parallelism and work
+  partitioning.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\bibitem[Derehag(2026{\natexlab{a}})]{derehag2026d2l}
+Jesper Derehag.
+\newblock {Doc-to-LoRA} analysis: Query conditioning, wrong facts, and
+  distractor interference.
+\newblock \emph{arXiv preprint arXiv:2611.30825}, 2026{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2611.30825}.
+
+\bibitem[Derehag(2026{\natexlab{b}})]{derehag2026online}
+Jesper Derehag.
+\newblock Online learning for {LLMs}: A systems study.
+\newblock \emph{arXiv preprint arXiv:2611.41091}, 2026{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2611.41091}.
+
+\bibitem[Dherin et~al.(2025)Dherin, Munn, Mazzawi, Wunder, and
+  Gonzalvo]{dherin2025implicit}
+Benoit Dherin, Michael Munn, Hanna Mazzawi, Michael Wunder, and Javier
+  Gonzalvo.
+\newblock {Learning without training: The implicit dynamics of in-context
+  learning}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2507.16003}.
+\newblock arXiv:2507.16003.
+
+\bibitem[Eyuboglu et~al.(2026)Eyuboglu, Ehrlich, Arora, Guha, Zinsley, Liu,
+  Tennien, Rudra, Zou, Mirhoseini, and R{\'e}]{eyuboglu2026cartridges}
+Sabri Eyuboglu, Ryan Ehrlich, Simran Arora, Neel Guha, Dylan Zinsley, Emily
+  Liu, Will Tennien, Atri Rudra, James Zou, Azalia Mirhoseini, and Christopher
+  R{\'e}.
+\newblock {Cartridges: Lightweight and general-purpose long context
+  representations via self-study}.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026.
+
+\bibitem[Gao et~al.(2025)Gao, Wang, Yang, and Clifton]{gao2025adaptation}
+Boyan Gao, Xin Wang, Yibo Yang, and David~A. Clifton.
+\newblock {Optimization Inspired Few-Shot Adaptation for Large Language
+  Models}.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2025.
+\newblock URL \url{https://openreview.net/forum?id=rZ2nSt1X58}.
+
+\bibitem[Gupta et~al.(2024)Gupta, Sajnani, and
+  Anumanchipalli]{gupta2024unified}
+Akshat Gupta, Dev Sajnani, and Gopala Anumanchipalli.
+\newblock A unified framework for model editing.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP 2024}, pages 15403--15418. Association for Computational Linguistics,
+  2024.
+\newblock \doi{10.18653/v1/2024.findings-emnlp.903}.
+\newblock URL \url{https://aclanthology.org/2024.findings-emnlp.903/}.
+
+\bibitem[Hendel et~al.(2023)Hendel, Geva, and Globerson]{hendel2023task}
+Roee Hendel, Mor Geva, and Amir Globerson.
+\newblock {In-Context Learning Creates Task Vectors}.
+\newblock In \emph{Findings of EMNLP}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.15916}.
+
+\bibitem[Heo et~al.(2026)Heo, Shafipour, Zhao, Golub, Kamani, Borkar, Chandran,
+  Zardoshti, and Rouhani]{heo2026cache}
+Taekyung Heo, Rasoul Shafipour, Ritchie Zhao, Maximilian Golub, Mohammad~Mahdi
+  Kamani, Ritika Borkar, Makesh~Tarun Chandran, Pantea Zardoshti, and
+  Bita~Darvish Rouhani.
+\newblock {Cross-Model KV Cache Transfer in LLM Families: A Closed-Form Linear
+  Mapping for Prefill Reuse}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.03893}.
+\newblock arXiv:2608.03893.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+\newblock URL \url{https://openreview.net/forum?id=nZeVKeeFYf9}.
+
+\bibitem[Kujanp{\"a}{\"a} et~al.(2025)Kujanp{\"a}{\"a}, Marttinen, Valpola, and
+  Ilin]{kujanpaa2025efficient}
+Kalle Kujanp{\"a}{\"a}, Pekka Marttinen, Harri Valpola, and Alexander Ilin.
+\newblock {Efficient Knowledge Injection in LLMs via Self-Distillation}.
+\newblock \emph{Transactions on Machine Learning Research}, 2025.
+
+\bibitem[Kwon et~al.(2026)Kwon, Choi, and yong Sohn]{kwon2026alignment}
+Jihoon Kwon, Jiwon Choi, and Jy~yong Sohn.
+\newblock {Distributional Alignment as a Criterion for Designing Task Vectors
+  in In-Context Learning}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.20730}.
+\newblock arXiv:2605.20730.
+
+\bibitem[Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang,
+  and Stoica]{kwon2023efficient}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody~Hao Yu,
+  Joseph~E. Gonzalez, Hao Zhang, and Ion Stoica.
+\newblock Efficient memory management for large language model serving with
+  {PagedAttention}.
+\newblock In \emph{Proceedings of the 29th ACM Symposium on Operating Systems
+  Principles}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2309.06180}.
+
+\bibitem[Li et~al.(2026)Li, Li, Han, Tang, and Wang]{li2026routing}
+Jiaqian Li, Yanshu Li, Ligong Han, Ruixiang Tang, and Wenya Wang.
+\newblock {Train Once, Reuse Everywhere: Generalizable Implicit In-Context
+  Learning by Routing Attention}.
+\newblock In \emph{International Conference on Machine Learning}, 2026.
+\newblock URL \url{https://openreview.net/forum?id=Gb2mqvRRa0}.
+
+\bibitem[Lin et~al.(2020)Lin, Zhou, Shen, Zhou, Bhagavatula, Choi, and
+  Ren]{lin2020commongen}
+Bill~Yuchen Lin, Wangchunshu Zhou, Ming Shen, Pei Zhou, Chandra Bhagavatula,
+  Yejin Choi, and Xiang Ren.
+\newblock {CommonGen}: A constrained text generation challenge for generative
+  commonsense reasoning.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP 2020}, pages 1823--1840, 2020.
+\newblock URL \url{https://aclanthology.org/2020.findings-emnlp.165}.
+
+\bibitem[Littlestone and Warmuth(1994)]{littlestone1994weighted}
+Nick Littlestone and Manfred~K. Warmuth.
+\newblock The weighted majority algorithm.
+\newblock \emph{Information and Computation}, 108\penalty0 (2):\penalty0
+  212--261, 1994.
+\newblock \doi{10.1006/inco.1994.1009}.
+\newblock URL \url{https://mwarmuth.bitbucket.io/pubs/J24.pdf}.
+
+\bibitem[Liu et~al.(2024)Liu, Ye, Xing, and Zou]{liu2024incontext}
+Sheng Liu, Haotian Ye, Lei Xing, and James Zou.
+\newblock In-context vectors: Making in context learning more effective and
+  controllable through latent space steering.
+\newblock In \emph{ICML}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2311.06668}.
+
+\bibitem[Liu and Deng(2025)]{liu2025iterative}
+Yiting Liu and Zhi-Hong Deng.
+\newblock {Iterative Vectors: In-Context Gradient Steering without
+  Backpropagation}.
+\newblock In \emph{International Conference on Machine Learning}, 2025.
+\newblock URL \url{https://proceedings.mlr.press/v267/liu25j.html}.
+
+\bibitem[Mazzawi et~al.(2025)Mazzawi, Dherin, Munn, Goldwaser, Wunder, and
+  Gonzalvo]{mazzawi2025transmuting}
+Hanna Mazzawi, Benoit Dherin, Michael Munn, Adrian Goldwaser, Michael Wunder,
+  and Javier Gonzalvo.
+\newblock Transmuting prompts into weights, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.08734}.
+
+\bibitem[McDonnell et~al.(2023)McDonnell, Gong, Parvaneh, Abbasnejad, and
+  van~den Hengel]{mcdonnell2023ranpac}
+Mark~D. McDonnell, Dong Gong, Amin Parvaneh, Ehsan Abbasnejad, and Anton
+  van~den Hengel.
+\newblock {RanPAC}: Random projections and pre-trained models for continual
+  learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, pages 12022--12053, 2023.
+\newblock \doi{10.52202/075280-0526}.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/2793dc35e14003dd367684d93d236847-Abstract-Conference.html}.
+
+\bibitem[Meng et~al.(2022)Meng, Bau, Andonian, and Belinkov]{meng2022locating}
+Kevin Meng, David Bau, Alex Andonian, and Yonatan Belinkov.
+\newblock Locating and editing factual associations in {GPT}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, pages 17359--17372, 2022.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2022/hash/6f1d43d5a82a37e89b0665b33bf3a182-Abstract-Conference.html}.
+
+\bibitem[Meng et~al.(2023)Meng, Sen~Sharma, Andonian, Belinkov, and
+  Bau]{meng2023mass}
+Kevin Meng, Arnab Sen~Sharma, Alex Andonian, Yonatan Belinkov, and David Bau.
+\newblock Mass editing memory in a transformer.
+\newblock In \emph{The Eleventh International Conference on Learning
+  Representations}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2210.07229}.
+
+\bibitem[Oliaro et~al.(2026)Oliaro, Miao, Cheng, Kada, Wu, Gao, Huang,
+  Delacourt, Yang, Wang, Unger, and Jia]{oliaro2026flexllm}
+Gabriele Oliaro, Xupeng Miao, Xinhao Cheng, Vineeth Kada, Mengdi Wu, Ruohan
+  Gao, Yingyi Huang, Remi Delacourt, April Yang, Yingcheng Wang, Colin Unger,
+  and Zhihao Jia.
+\newblock {FlexLLM}: Token-level co-serving of {LLM} inference and finetuning
+  with {SLO} guarantees.
+\newblock In \emph{23rd USENIX Symposium on Networked Systems Design and
+  Implementation (NSDI 26)}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2402.18789}.
+
+\bibitem[Ozeki(2016)]{ozeki2016affine}
+Kazuhiko Ozeki.
+\newblock \emph{Theory of Affine Projection Algorithms for Adaptive Filtering}.
+\newblock Springer, 2016.
+\newblock \doi{10.1007/978-4-431-55738-8}.
+
+\bibitem[Park et~al.(2026)Park, Kim, Choi, and Rhee]{park2026soft}
+Jungwon Park, Jimyeong Kim, Changin Choi, and Wonjong Rhee.
+\newblock {Soft Head Selection for Injecting ICL-Derived Task Embeddings}.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2026}, 2026.
+\newblock URL \url{https://aclanthology.org/2026.findings-acl.1355/}.
+
+\bibitem[Peng et~al.(2025)Peng, Chattopadhyay, Zancato, Nunez, Xia, and
+  Soatto]{peng2025kalmanet}
+Liangzu Peng, Aditya Chattopadhyay, Luca Zancato, Elvis Nunez, Wei Xia, and
+  Stefano Soatto.
+\newblock {Gated KalmaNet: A Fading Memory Layer Through Test-Time Ridge
+  Regression}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2511.21016}.
+\newblock arXiv:2511.21016.
+
+\bibitem[Rajpurkar et~al.(2016)Rajpurkar, Zhang, Lopyrev, and
+  Liang]{rajpurkar2016squad}
+Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Liang.
+\newblock {SQuAD}: 100,000+ questions for machine comprehension of text.
+\newblock In \emph{EMNLP}, 2016.
+\newblock URL \url{https://arxiv.org/abs/1606.05250}.
+
+\bibitem[Saglam et~al.(2025)Saglam, Hu, Yang, Kalogerias, and
+  Karbasi]{saglam2025representations}
+Baturay Saglam, Xinyang Hu, Zhuoran Yang, Dionysis Kalogerias, and Amin
+  Karbasi.
+\newblock {Learning Task Representations from In-Context Learning}.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2025}, 2025.
+\newblock URL \url{https://aclanthology.org/2025.findings-acl.345/}.
+
+\bibitem[Snell et~al.(2022)Snell, Klein, and Zhong]{snell2022learning}
+Charlie Snell, Dan Klein, and Ruiqi Zhong.
+\newblock Learning by distilling context, 2022.
+\newblock URL \url{https://arxiv.org/abs/2209.15189}.
+
+\bibitem[Sun et~al.(2020)Sun, Wang, Liu, Miller, Efros, and
+  Hardt]{pmlr-v119-sun20b}
+Yu~Sun, Xiaolong Wang, Zhuang Liu, John Miller, Alexei Efros, and Moritz Hardt.
+\newblock Test-time training with self-supervision for generalization under
+  distribution shifts.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning}, volume 119 of \emph{Proceedings of Machine Learning Research},
+  pages 9229--9248. PMLR, 2020.
+\newblock URL \url{https://proceedings.mlr.press/v119/sun20b.html}.
+
+\bibitem[Sun et~al.(2025)Sun, Li, Dalal, Xu, Vikram, Zhang, Dubois, Chen, Wang,
+  Koyejo, Hashimoto, and Guestrin]{pmlr-v267-sun25h}
+Yu~Sun, Xinhao Li, Karan Dalal, Jiarui Xu, Arjun Vikram, Genghan Zhang, Yann
+  Dubois, Xinlei Chen, Xiaolong Wang, Sanmi Koyejo, Tatsunori Hashimoto, and
+  Carlos Guestrin.
+\newblock Learning to ({L}earn at test time): {RNN}s with expressive hidden
+  states.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of \emph{Proceedings of Machine Learning Research},
+  pages 57503--57522. PMLR, 2025.
+\newblock URL \url{https://proceedings.mlr.press/v267/sun25h.html}.
+
+\bibitem[Todd et~al.(2024)Todd, Li, Sharma, Mueller, Wallace, and
+  Bau]{todd2024function}
+Eric Todd, Millicent~L. Li, Arnab~Sen Sharma, Aaron Mueller, Byron~C. Wallace,
+  and David Bau.
+\newblock Function vectors in large language models.
+\newblock In \emph{ICLR}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2310.15213}.
+
+\bibitem[von Oswald et~al.(2022)von Oswald, Niklasson, Randazzo, Sacramento,
+  Mordvintsev, Zhmoginov, and Vladymyrov]{vonoswald2023gradient}
+Johannes von Oswald, Eyvind Niklasson, Ettore Randazzo, João Sacramento,
+  Alexander Mordvintsev, Andrey Zhmoginov, and Max Vladymyrov.
+\newblock {Transformers learn in-context by gradient descent}.
+\newblock In \emph{International Conference on Machine Learning}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2212.07677}.
+
+\bibitem[von Oswald et~al.(2025)von Oswald, Scherrer, Kobayashi, Versari, Yang,
+  Mittal, Schlegel, Maile, Schimpf, Sieberling, Meulemans, Saurous, Lajoie,
+  Frenkel, Pascanu, Arcas, and Sacramento]{vonoswald2025mesanet}
+Johannes von Oswald, Nino Scherrer, Seijin Kobayashi, Luca Versari, Songlin
+  Yang, Sarthak Mittal, Maximilian Schlegel, Kaitlin Maile, Yanick Schimpf,
+  Oliver Sieberling, Alexander Meulemans, Rif~A. Saurous, Guillaume Lajoie,
+  Charlotte Frenkel, Razvan Pascanu, Blaise Agüera~y Arcas, and João
+  Sacramento.
+\newblock {MesaNet: Sequence Modeling by Locally Optimal Test-Time Training},
+  2025.
+\newblock URL \url{https://arxiv.org/abs/2506.05233}.
+\newblock arXiv:2506.05233.
+
+\bibitem[Vovk(1998)]{vovk1998competitive}
+V.~Vovk.
+\newblock Competitive on-line linear regression.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~10, pages 364--370. MIT Press, 1998.
+\newblock URL
+  \url{https://papers.neurips.cc/paper/1419-competitive-on-line-linear-regression.pdf}.
+
+\bibitem[Wang et~al.(2025)Wang, Han, Wei, Shen, Zhang, Fang, Chen, Yu, and
+  Chen]{wang2025kvcache}
+Jiahao Wang, Jinbo Han, Xingda Wei, Sijie Shen, Dingyan Zhang, Chenguang Fang,
+  Rong Chen, Wenyuan Yu, and Haibo Chen.
+\newblock {KVCache} cache in the wild: Characterizing and optimizing {KVCache}
+  cache at a large cloud provider.
+\newblock In \emph{USENIX Annual Technical Conference (ATC)}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2506.02634}.
+
+\bibitem[Wang et~al.(2022)Wang, Mishra, Alipoormolabashi, Kordi, Mirzaei, Naik,
+  Ashok, Dhanasekaran, Arunkumar, Stap, Pathak, Karamanolakis, Lai, Purohit,
+  Mondal, Anderson, Kuznia, Doshi, Pal, Patel, Moradshahi, Parmar, Purohit,
+  Varshney, Kaza, Verma, Puri, Karia, Doshi, Sampat, Mishra, A, Patro, Dixit,
+  and Shen]{wang2022super}
+Yizhong Wang, Swaroop Mishra, Pegah Alipoormolabashi, Yeganeh Kordi, Amirreza
+  Mirzaei, Atharva Naik, Arjun Ashok, Arut~Selvan Dhanasekaran, Anjana
+  Arunkumar, David Stap, Eshaan Pathak, Giannis Karamanolakis, Haizhi Lai,
+  Ishan Purohit, Ishani Mondal, Jacob Anderson, Kirby Kuznia, Krima Doshi,
+  Kuntal~Kumar Pal, Maitreya Patel, Mehrad Moradshahi, Mihir Parmar, Mirali
+  Purohit, Neeraj Varshney, Phani~Rohitha Kaza, Pulkit Verma, Ravsehaj~Singh
+  Puri, Rushang Karia, Savan Doshi, Shailaja~Keyur Sampat, Siddhartha Mishra,
+  Sujan~Reddy A, Sumanta Patro, Tanay Dixit, and Xudong Shen.
+\newblock {Super-NaturalInstructions}: Generalization via declarative
+  instructions on 1600+ {NLP} tasks.
+\newblock In \emph{Proceedings of the 2022 Conference on Empirical Methods in
+  Natural Language Processing}, pages 5085--5109, 2022.
+\newblock URL \url{https://aclanthology.org/2022.emnlp-main.340}.
+
+\bibitem[Woo et~al.(2026)Woo, Shin, and Hwang]{woo2026learn}
+Seungwon Woo, Hyunseo Shin, and Wonseok Hwang.
+\newblock Learn the effects, not the examples: Implicit {ICL} via attention
+  patching, 2026.
+\newblock URL \url{https://arxiv.org/html/2611.30690v1}.
+
+\bibitem[Zheng et~al.(2024)Zheng, Yin, Xie, Sun, Huang, Yu, Cao, Kozyrakis,
+  Stoica, Gonzalez, Barrett, and Sheng]{zheng2024sglang}
+Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Chuyue Sun, Jeff Huang, Cody~Hao
+  Yu, Shiyi Cao, Christos Kozyrakis, Ion Stoica, Joseph~E. Gonzalez, Clark
+  Barrett, and Ying Sheng.
+\newblock {SGLang}: Efficient execution of structured language model programs.
+\newblock In \emph{NeurIPS}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2312.07104}.
+
+\bibitem[Zinkevich(2003)]{zinkevich2003online}
+Martin Zinkevich.
+\newblock Online convex programming and generalized infinitesimal gradient
+  ascent.
+\newblock In \emph{Proceedings of the Twentieth International Conference on
+  Machine Learning}, pages 928--936, 2003.
+\newblock URL
+  \url{https://aaai.org/papers/icml03-120-online-convex-programming-and-generalized-infinitesimal-gradient-ascent/}.
+
+\end{thebibliography}

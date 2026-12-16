@@ -1,0 +1,502 @@
+{"phase": "build_cache", "seconds": 1.1800184280000394, "context_tokens": 3585}
+{"phase": "keep_prompt", "n": 1, "bucket": "in_context", "serve": 5.315943024000035, "request_tokens": 71, "answer_tokens": 105, "gold": 1.0}
+{"phase": "keep_prompt", "n": 2, "bucket": "other", "serve": 12.910581630000024, "request_tokens": 18, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 3, "bucket": "in_context", "serve": 3.1939654769998924, "request_tokens": 57, "answer_tokens": 63, "gold": 1.0}
+{"phase": "keep_prompt", "n": 4, "bucket": "in_context", "serve": 4.685048351000205, "request_tokens": 43, "answer_tokens": 93, "gold": 1.0}
+{"phase": "keep_prompt", "n": 5, "bucket": "in_context", "serve": 8.663226157000054, "request_tokens": 71, "answer_tokens": 171, "gold": 1.0}
+{"phase": "keep_prompt", "n": 6, "bucket": "in_context", "serve": 5.555025941999929, "request_tokens": 63, "answer_tokens": 110, "gold": 1.0}
+{"phase": "keep_prompt", "n": 7, "bucket": "other", "serve": 5.412101146000168, "request_tokens": 17, "answer_tokens": 108, "gold": 0.0}
+{"phase": "keep_prompt", "n": 8, "bucket": "in_context", "serve": 5.05430447599997, "request_tokens": 49, "answer_tokens": 100, "gold": 1.0}
+{"phase": "keep_prompt", "n": 9, "bucket": "in_context", "serve": 2.7434853289998955, "request_tokens": 64, "answer_tokens": 54, "gold": 1.0}
+{"phase": "keep_prompt", "n": 10, "bucket": "other", "serve": 1.388382761999992, "request_tokens": 24, "answer_tokens": 27, "gold": 0.0}
+{"phase": "keep_prompt", "n": 11, "bucket": "other", "serve": 12.900430424999968, "request_tokens": 18, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 12, "bucket": "in_context", "serve": 13.04227589900006, "request_tokens": 89, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 13, "bucket": "in_context", "serve": 2.918089216999988, "request_tokens": 95, "answer_tokens": 57, "gold": 1.0}
+{"phase": "keep_prompt", "n": 14, "bucket": "other", "serve": 12.900265151999974, "request_tokens": 17, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 15, "bucket": "other", "serve": 12.924166940000077, "request_tokens": 22, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 16, "bucket": "in_context", "serve": 6.083047717999989, "request_tokens": 82, "answer_tokens": 120, "gold": 0.0}
+{"phase": "keep_prompt", "n": 17, "bucket": "in_context", "serve": 3.11036599199997, "request_tokens": 82, "answer_tokens": 61, "gold": 1.0}
+{"phase": "keep_prompt", "n": 18, "bucket": "other", "serve": 1.093664211000032, "request_tokens": 17, "answer_tokens": 21, "gold": 0.0}
+{"phase": "keep_prompt", "n": 19, "bucket": "other", "serve": 12.918239502999995, "request_tokens": 20, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 20, "bucket": "in_context", "serve": 3.9878917420001017, "request_tokens": 39, "answer_tokens": 79, "gold": 1.0}
+{"phase": "keep_prompt", "n": 21, "bucket": "in_context", "serve": 9.247370658000136, "request_tokens": 102, "answer_tokens": 182, "gold": 1.0}
+{"phase": "keep_prompt", "n": 22, "bucket": "in_context", "serve": 3.4522928940000384, "request_tokens": 44, "answer_tokens": 68, "gold": 1.0}
+{"phase": "keep_prompt", "n": 23, "bucket": "in_context", "serve": 1.8493337309998878, "request_tokens": 48, "answer_tokens": 36, "gold": 1.0}
+{"phase": "keep_prompt", "n": 24, "bucket": "in_context", "serve": 3.940498870000056, "request_tokens": 39, "answer_tokens": 78, "gold": 0.0}
+{"phase": "keep_prompt", "n": 25, "bucket": "in_context", "serve": 3.6825135540000247, "request_tokens": 44, "answer_tokens": 73, "gold": 1.0}
+{"phase": "keep_prompt", "n": 26, "bucket": "in_context", "serve": 4.7444449529998565, "request_tokens": 55, "answer_tokens": 94, "gold": 1.0}
+{"phase": "keep_prompt", "n": 27, "bucket": "in_context", "serve": 7.145226977999982, "request_tokens": 77, "answer_tokens": 141, "gold": 1.0}
+{"phase": "keep_prompt", "n": 28, "bucket": "in_context", "serve": 6.443963976999839, "request_tokens": 43, "answer_tokens": 128, "gold": 1.0}
+{"phase": "keep_prompt", "n": 29, "bucket": "in_context", "serve": 4.786166405000131, "request_tokens": 47, "answer_tokens": 95, "gold": 1.0}
+{"phase": "keep_prompt", "n": 30, "bucket": "in_context", "serve": 4.743836590000001, "request_tokens": 59, "answer_tokens": 94, "gold": 1.0}
+{"phase": "keep_prompt", "n": 31, "bucket": "in_context", "serve": 2.686031426999989, "request_tokens": 49, "answer_tokens": 53, "gold": 1.0}
+{"phase": "keep_prompt", "n": 32, "bucket": "in_context", "serve": 13.068053852000048, "request_tokens": 108, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 33, "bucket": "other", "serve": 10.595029879000094, "request_tokens": 18, "answer_tokens": 211, "gold": 0.0}
+{"phase": "keep_prompt", "n": 34, "bucket": "other", "serve": 12.882380855000065, "request_tokens": 16, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 35, "bucket": "in_context", "serve": 5.857968162999896, "request_tokens": 62, "answer_tokens": 116, "gold": 1.0}
+{"phase": "keep_prompt", "n": 36, "bucket": "in_context", "serve": 4.950801436999882, "request_tokens": 53, "answer_tokens": 98, "gold": 1.0}
+{"phase": "keep_prompt", "n": 37, "bucket": "in_context", "serve": 3.0358078560000195, "request_tokens": 42, "answer_tokens": 60, "gold": 1.0}
+{"phase": "keep_prompt", "n": 38, "bucket": "other", "serve": 12.935763405000216, "request_tokens": 20, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 39, "bucket": "in_context", "serve": 5.4675211159999435, "request_tokens": 73, "answer_tokens": 108, "gold": 1.0}
+{"phase": "keep_prompt", "n": 40, "bucket": "other", "serve": 12.931857915000137, "request_tokens": 18, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 41, "bucket": "in_context", "serve": 3.0838310270000875, "request_tokens": 35, "answer_tokens": 61, "gold": 1.0}
+{"phase": "keep_prompt", "n": 42, "bucket": "in_context", "serve": 3.6320999720001055, "request_tokens": 33, "answer_tokens": 72, "gold": 1.0}
+{"phase": "keep_prompt", "n": 43, "bucket": "in_context", "serve": 6.501859361000015, "request_tokens": 43, "answer_tokens": 129, "gold": 0.0}
+{"phase": "keep_prompt", "n": 44, "bucket": "in_context", "serve": 5.930728694999971, "request_tokens": 86, "answer_tokens": 117, "gold": 1.0}
+{"phase": "keep_prompt", "n": 45, "bucket": "in_context", "serve": 10.752595507999786, "request_tokens": 92, "answer_tokens": 211, "gold": 0.0}
+{"phase": "keep_prompt", "n": 46, "bucket": "in_context", "serve": 5.990574672000093, "request_tokens": 85, "answer_tokens": 118, "gold": 1.0}
+{"phase": "keep_prompt", "n": 47, "bucket": "in_context", "serve": 3.6516656109999985, "request_tokens": 51, "answer_tokens": 72, "gold": 1.0}
+{"phase": "keep_prompt", "n": 48, "bucket": "in_context", "serve": 3.188686338000025, "request_tokens": 54, "answer_tokens": 63, "gold": 1.0}
+{"phase": "keep_prompt", "n": 49, "bucket": "in_context", "serve": 3.1787130739999157, "request_tokens": 43, "answer_tokens": 63, "gold": 1.0}
+{"phase": "keep_prompt", "n": 50, "bucket": "in_context", "serve": 2.886057810000011, "request_tokens": 45, "answer_tokens": 57, "gold": 1.0}
+{"phase": "keep_prompt", "n": 51, "bucket": "in_context", "serve": 5.6286831090001215, "request_tokens": 87, "answer_tokens": 111, "gold": 1.0}
+{"phase": "keep_prompt", "n": 52, "bucket": "in_context", "serve": 4.245340219999889, "request_tokens": 62, "answer_tokens": 84, "gold": 1.0}
+{"phase": "keep_prompt", "n": 53, "bucket": "other", "serve": 5.917725086000019, "request_tokens": 20, "answer_tokens": 118, "gold": 0.0}
+{"phase": "keep_prompt", "n": 54, "bucket": "in_context", "serve": 6.419114834000084, "request_tokens": 70, "answer_tokens": 127, "gold": 1.0}
+{"phase": "keep_prompt", "n": 55, "bucket": "in_context", "serve": 3.2784316570000556, "request_tokens": 38, "answer_tokens": 65, "gold": 1.0}
+{"phase": "keep_prompt", "n": 56, "bucket": "in_context", "serve": 4.467324398000073, "request_tokens": 74, "answer_tokens": 88, "gold": 1.0}
+{"phase": "keep_prompt", "n": 57, "bucket": "in_context", "serve": 5.200396681000029, "request_tokens": 46, "answer_tokens": 103, "gold": 1.0}
+{"phase": "keep_prompt", "n": 58, "bucket": "in_context", "serve": 4.84777864900002, "request_tokens": 49, "answer_tokens": 96, "gold": 1.0}
+{"phase": "keep_prompt", "n": 59, "bucket": "in_context", "serve": 3.2371445490000497, "request_tokens": 55, "answer_tokens": 64, "gold": 1.0}
+{"phase": "keep_prompt", "n": 60, "bucket": "in_context", "serve": 4.838544620999983, "request_tokens": 55, "answer_tokens": 96, "gold": 1.0}
+{"phase": "keep_prompt", "n": 61, "bucket": "in_context", "serve": 2.58279719799998, "request_tokens": 36, "answer_tokens": 51, "gold": 1.0}
+{"phase": "keep_prompt", "n": 62, "bucket": "in_context", "serve": 4.795750061000035, "request_tokens": 52, "answer_tokens": 95, "gold": 1.0}
+{"phase": "keep_prompt", "n": 63, "bucket": "in_context", "serve": 3.2311671509999087, "request_tokens": 36, "answer_tokens": 64, "gold": 1.0}
+{"phase": "keep_prompt", "n": 64, "bucket": "in_context", "serve": 5.43836998200004, "request_tokens": 45, "answer_tokens": 108, "gold": 1.0}
+{"phase": "keep_prompt", "n": 65, "bucket": "in_context", "serve": 3.3438580719998754, "request_tokens": 51, "answer_tokens": 66, "gold": 1.0}
+{"phase": "keep_prompt", "n": 66, "bucket": "other", "serve": 12.894062027000018, "request_tokens": 20, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 67, "bucket": "in_context", "serve": 3.4312178280001717, "request_tokens": 37, "answer_tokens": 68, "gold": 1.0}
+{"phase": "keep_prompt", "n": 68, "bucket": "in_context", "serve": 4.081356307000078, "request_tokens": 41, "answer_tokens": 81, "gold": 1.0}
+{"phase": "keep_prompt", "n": 69, "bucket": "in_context", "serve": 3.1351131699998405, "request_tokens": 46, "answer_tokens": 62, "gold": 1.0}
+{"phase": "keep_prompt", "n": 70, "bucket": "in_context", "serve": 4.495149049999782, "request_tokens": 51, "answer_tokens": 89, "gold": 1.0}
+{"phase": "keep_prompt", "n": 71, "bucket": "in_context", "serve": 4.127229597000223, "request_tokens": 83, "answer_tokens": 81, "gold": 1.0}
+{"phase": "keep_prompt", "n": 72, "bucket": "in_context", "serve": 5.981922266000311, "request_tokens": 80, "answer_tokens": 118, "gold": 1.0}
+{"phase": "keep_prompt", "n": 73, "bucket": "in_context", "serve": 4.827876173000277, "request_tokens": 93, "answer_tokens": 95, "gold": 1.0}
+{"phase": "keep_prompt", "n": 74, "bucket": "in_context", "serve": 3.3558453189998545, "request_tokens": 67, "answer_tokens": 66, "gold": 1.0}
+{"phase": "keep_prompt", "n": 75, "bucket": "in_context", "serve": 6.254340512999988, "request_tokens": 51, "answer_tokens": 124, "gold": 1.0}
+{"phase": "keep_prompt", "n": 76, "bucket": "other", "serve": 12.895926089999648, "request_tokens": 18, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 77, "bucket": "in_context", "serve": 6.142365099000017, "request_tokens": 83, "answer_tokens": 121, "gold": 1.0}
+{"phase": "keep_prompt", "n": 78, "bucket": "in_context", "serve": 6.137994354000057, "request_tokens": 46, "answer_tokens": 122, "gold": 1.0}
+{"phase": "keep_prompt", "n": 79, "bucket": "in_context", "serve": 2.6785459729999275, "request_tokens": 32, "answer_tokens": 53, "gold": 1.0}
+{"phase": "keep_prompt", "n": 80, "bucket": "in_context", "serve": 6.171808051000426, "request_tokens": 73, "answer_tokens": 122, "gold": 1.0}
+{"phase": "keep_prompt", "n": 81, "bucket": "in_context", "serve": 7.420858728999974, "request_tokens": 62, "answer_tokens": 147, "gold": 1.0}
+{"phase": "keep_prompt", "n": 82, "bucket": "in_context", "serve": 3.328181796000081, "request_tokens": 36, "answer_tokens": 66, "gold": 1.0}
+{"phase": "keep_prompt", "n": 83, "bucket": "in_context", "serve": 3.279134733999854, "request_tokens": 109, "answer_tokens": 64, "gold": 1.0}
+{"phase": "keep_prompt", "n": 84, "bucket": "in_context", "serve": 3.9769544060000044, "request_tokens": 47, "answer_tokens": 79, "gold": 1.0}
+{"phase": "keep_prompt", "n": 85, "bucket": "in_context", "serve": 8.35819661100004, "request_tokens": 82, "answer_tokens": 165, "gold": 1.0}
+{"phase": "keep_prompt", "n": 86, "bucket": "in_context", "serve": 3.099014352999802, "request_tokens": 69, "answer_tokens": 61, "gold": 1.0}
+{"phase": "keep_prompt", "n": 87, "bucket": "in_context", "serve": 3.939939319000132, "request_tokens": 58, "answer_tokens": 78, "gold": 1.0}
+{"phase": "keep_prompt", "n": 88, "bucket": "other", "serve": 12.886711357999957, "request_tokens": 16, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 89, "bucket": "other", "serve": 2.9676482340000803, "request_tokens": 12, "answer_tokens": 59, "gold": 0.0}
+{"phase": "keep_prompt", "n": 90, "bucket": "in_context", "serve": 4.391542267999739, "request_tokens": 63, "answer_tokens": 87, "gold": 1.0}
+{"phase": "keep_prompt", "n": 91, "bucket": "other", "serve": 12.896244580999792, "request_tokens": 23, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 92, "bucket": "in_context", "serve": 3.423834835999969, "request_tokens": 30, "answer_tokens": 68, "gold": 1.0}
+{"phase": "keep_prompt", "n": 93, "bucket": "in_context", "serve": 3.9803091170001608, "request_tokens": 41, "answer_tokens": 79, "gold": 1.0}
+{"phase": "keep_prompt", "n": 94, "bucket": "in_context", "serve": 3.4932543260001694, "request_tokens": 59, "answer_tokens": 69, "gold": 1.0}
+{"phase": "keep_prompt", "n": 95, "bucket": "other", "serve": 1.533254579000186, "request_tokens": 16, "answer_tokens": 30, "gold": 0.0}
+{"phase": "keep_prompt", "n": 96, "bucket": "in_context", "serve": 7.666203515000234, "request_tokens": 60, "answer_tokens": 152, "gold": 1.0}
+{"phase": "keep_prompt", "n": 97, "bucket": "in_context", "serve": 5.762281194000025, "request_tokens": 67, "answer_tokens": 114, "gold": 1.0}
+{"phase": "keep_prompt", "n": 98, "bucket": "in_context", "serve": 4.442259596999975, "request_tokens": 58, "answer_tokens": 88, "gold": 1.0}
+{"phase": "keep_prompt", "n": 99, "bucket": "in_context", "serve": 3.6740439769996556, "request_tokens": 27, "answer_tokens": 73, "gold": 1.0}
+{"phase": "keep_prompt", "n": 100, "bucket": "other", "serve": 4.463833759999943, "request_tokens": 17, "answer_tokens": 89, "gold": 0.0}
+{"phase": "keep_prompt", "n": 101, "bucket": "in_context", "serve": 3.174481263999951, "request_tokens": 23, "answer_tokens": 63, "gold": 1.0}
+{"phase": "keep_prompt", "n": 102, "bucket": "in_context", "serve": 7.517873764000342, "request_tokens": 101, "answer_tokens": 148, "gold": 1.0}
+{"phase": "keep_prompt", "n": 103, "bucket": "in_context", "serve": 12.617282088000138, "request_tokens": 64, "answer_tokens": 249, "gold": 1.0}
+{"phase": "keep_prompt", "n": 104, "bucket": "in_context", "serve": 5.848237457999858, "request_tokens": 52, "answer_tokens": 116, "gold": 1.0}
+{"phase": "keep_prompt", "n": 105, "bucket": "other", "serve": 12.877578659999926, "request_tokens": 16, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 106, "bucket": "other", "serve": 1.68487253100011, "request_tokens": 17, "answer_tokens": 33, "gold": 0.0}
+{"phase": "keep_prompt", "n": 107, "bucket": "in_context", "serve": 3.1770135579999987, "request_tokens": 33, "answer_tokens": 63, "gold": 1.0}
+{"phase": "keep_prompt", "n": 108, "bucket": "in_context", "serve": 9.849804740000309, "request_tokens": 91, "answer_tokens": 194, "gold": 1.0}
+{"phase": "keep_prompt", "n": 109, "bucket": "other", "serve": 12.89698291500008, "request_tokens": 20, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 110, "bucket": "other", "serve": 1.6870558380001057, "request_tokens": 24, "answer_tokens": 33, "gold": 0.0}
+{"phase": "keep_prompt", "n": 111, "bucket": "in_context", "serve": 5.205950286999723, "request_tokens": 64, "answer_tokens": 103, "gold": 1.0}
+{"phase": "keep_prompt", "n": 112, "bucket": "in_context", "serve": 5.7050651389999985, "request_tokens": 54, "answer_tokens": 113, "gold": 1.0}
+{"phase": "keep_prompt", "n": 113, "bucket": "other", "serve": 12.905741537000267, "request_tokens": 20, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 114, "bucket": "in_context", "serve": 6.317723004000072, "request_tokens": 56, "answer_tokens": 125, "gold": 1.0}
+{"phase": "keep_prompt", "n": 115, "bucket": "in_context", "serve": 4.248131030999957, "request_tokens": 67, "answer_tokens": 84, "gold": 1.0}
+{"phase": "keep_prompt", "n": 116, "bucket": "in_context", "serve": 5.8919718580000335, "request_tokens": 49, "answer_tokens": 117, "gold": 1.0}
+{"phase": "keep_prompt", "n": 117, "bucket": "other", "serve": 3.0692383769996923, "request_tokens": 17, "answer_tokens": 61, "gold": 0.0}
+{"phase": "keep_prompt", "n": 118, "bucket": "in_context", "serve": 4.949503411000023, "request_tokens": 63, "answer_tokens": 98, "gold": 1.0}
+{"phase": "keep_prompt", "n": 119, "bucket": "in_context", "serve": 9.44480933199975, "request_tokens": 90, "answer_tokens": 186, "gold": 1.0}
+{"phase": "keep_prompt", "n": 120, "bucket": "in_context", "serve": 4.8920181270000285, "request_tokens": 55, "answer_tokens": 97, "gold": 1.0}
+{"phase": "keep_prompt", "n": 121, "bucket": "in_context", "serve": 2.5837826110000606, "request_tokens": 42, "answer_tokens": 51, "gold": 1.0}
+{"phase": "keep_prompt", "n": 122, "bucket": "in_context", "serve": 4.891099657999803, "request_tokens": 58, "answer_tokens": 97, "gold": 1.0}
+{"phase": "keep_prompt", "n": 123, "bucket": "other", "serve": 12.894216072999825, "request_tokens": 16, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 124, "bucket": "in_context", "serve": 5.490454048000174, "request_tokens": 103, "answer_tokens": 108, "gold": 1.0}
+{"phase": "keep_prompt", "n": 125, "bucket": "in_context", "serve": 4.639110370999788, "request_tokens": 56, "answer_tokens": 92, "gold": 1.0}
+{"phase": "keep_prompt", "n": 126, "bucket": "in_context", "serve": 5.416885520000051, "request_tokens": 81, "answer_tokens": 107, "gold": 1.0}
+{"phase": "keep_prompt", "n": 127, "bucket": "in_context", "serve": 2.929153129000042, "request_tokens": 39, "answer_tokens": 58, "gold": 1.0}
+{"phase": "keep_prompt", "n": 128, "bucket": "in_context", "serve": 4.440409563999765, "request_tokens": 58, "answer_tokens": 88, "gold": 1.0}
+{"phase": "keep_prompt", "n": 129, "bucket": "in_context", "serve": 5.8485036639999635, "request_tokens": 56, "answer_tokens": 116, "gold": 1.0}
+{"phase": "keep_prompt", "n": 130, "bucket": "in_context", "serve": 5.861577101999956, "request_tokens": 70, "answer_tokens": 116, "gold": 1.0}
+{"phase": "keep_prompt", "n": 131, "bucket": "in_context", "serve": 6.179705431999992, "request_tokens": 75, "answer_tokens": 122, "gold": 1.0}
+{"phase": "keep_prompt", "n": 132, "bucket": "in_context", "serve": 5.73013830400032, "request_tokens": 41, "answer_tokens": 114, "gold": 1.0}
+{"phase": "keep_prompt", "n": 133, "bucket": "in_context", "serve": 5.500079347999872, "request_tokens": 61, "answer_tokens": 109, "gold": 1.0}
+{"phase": "keep_prompt", "n": 134, "bucket": "in_context", "serve": 3.188184896000166, "request_tokens": 47, "answer_tokens": 63, "gold": 1.0}
+{"phase": "keep_prompt", "n": 135, "bucket": "in_context", "serve": 5.017341791000035, "request_tokens": 77, "answer_tokens": 99, "gold": 1.0}
+{"phase": "keep_prompt", "n": 136, "bucket": "other", "serve": 7.983759973999895, "request_tokens": 21, "answer_tokens": 159, "gold": 0.0}
+{"phase": "keep_prompt", "n": 137, "bucket": "in_context", "serve": 3.3796817080001347, "request_tokens": 40, "answer_tokens": 67, "gold": 1.0}
+{"phase": "keep_prompt", "n": 138, "bucket": "other", "serve": 1.0451466610002171, "request_tokens": 24, "answer_tokens": 20, "gold": 0.0}
+{"phase": "keep_prompt", "n": 139, "bucket": "in_context", "serve": 2.736988902000121, "request_tokens": 48, "answer_tokens": 54, "gold": 1.0}
+{"phase": "keep_prompt", "n": 140, "bucket": "in_context", "serve": 6.149554677999731, "request_tokens": 55, "answer_tokens": 122, "gold": 1.0}
+{"phase": "keep_prompt", "n": 141, "bucket": "in_context", "serve": 6.445746343999872, "request_tokens": 45, "answer_tokens": 128, "gold": 1.0}
+{"phase": "keep_prompt", "n": 142, "bucket": "in_context", "serve": 4.99262131200021, "request_tokens": 48, "answer_tokens": 99, "gold": 1.0}
+{"phase": "keep_prompt", "n": 143, "bucket": "other", "serve": 0.6467126509996888, "request_tokens": 14, "answer_tokens": 12, "gold": 0.0}
+{"phase": "keep_prompt", "n": 144, "bucket": "in_context", "serve": 5.9480337909999434, "request_tokens": 51, "answer_tokens": 118, "gold": 1.0}
+{"phase": "keep_prompt", "n": 145, "bucket": "in_context", "serve": 0.8488102129999788, "request_tokens": 36, "answer_tokens": 16, "gold": 0.0}
+{"phase": "keep_prompt", "n": 146, "bucket": "in_context", "serve": 6.064076927000315, "request_tokens": 67, "answer_tokens": 120, "gold": 1.0}
+{"phase": "keep_prompt", "n": 147, "bucket": "in_context", "serve": 5.743514032999883, "request_tokens": 102, "answer_tokens": 113, "gold": 1.0}
+{"phase": "keep_prompt", "n": 148, "bucket": "in_context", "serve": 3.6476784819997192, "request_tokens": 70, "answer_tokens": 72, "gold": 1.0}
+{"phase": "keep_prompt", "n": 149, "bucket": "in_context", "serve": 13.091665433999879, "request_tokens": 121, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 150, "bucket": "in_context", "serve": 8.561712055000044, "request_tokens": 82, "answer_tokens": 169, "gold": 1.0}
+{"phase": "keep_prompt", "n": 151, "bucket": "in_context", "serve": 7.241677497999717, "request_tokens": 119, "answer_tokens": 142, "gold": 1.0}
+{"phase": "keep_prompt", "n": 152, "bucket": "other", "serve": 12.895800767999845, "request_tokens": 19, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 153, "bucket": "in_context", "serve": 5.479463770000166, "request_tokens": 38, "answer_tokens": 109, "gold": 1.0}
+{"phase": "keep_prompt", "n": 154, "bucket": "in_context", "serve": 5.1248291269998845, "request_tokens": 84, "answer_tokens": 101, "gold": 1.0}
+{"phase": "keep_prompt", "n": 155, "bucket": "in_context", "serve": 6.8992258610001045, "request_tokens": 93, "answer_tokens": 136, "gold": 1.0}
+{"phase": "keep_prompt", "n": 156, "bucket": "in_context", "serve": 3.8412938860001304, "request_tokens": 60, "answer_tokens": 76, "gold": 1.0}
+{"phase": "keep_prompt", "n": 157, "bucket": "in_context", "serve": 7.47915131200034, "request_tokens": 68, "answer_tokens": 148, "gold": 1.0}
+{"phase": "keep_prompt", "n": 158, "bucket": "in_context", "serve": 5.639479867999853, "request_tokens": 50, "answer_tokens": 112, "gold": 1.0}
+{"phase": "keep_prompt", "n": 159, "bucket": "in_context", "serve": 3.531743633000133, "request_tokens": 44, "answer_tokens": 70, "gold": 1.0}
+{"phase": "keep_prompt", "n": 160, "bucket": "other", "serve": 12.907761689999916, "request_tokens": 28, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 161, "bucket": "other", "serve": 12.874413836000258, "request_tokens": 14, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 162, "bucket": "in_context", "serve": 5.8119556849997025, "request_tokens": 71, "answer_tokens": 115, "gold": 1.0}
+{"phase": "keep_prompt", "n": 163, "bucket": "in_context", "serve": 7.615317507000327, "request_tokens": 58, "answer_tokens": 151, "gold": 1.0}
+{"phase": "keep_prompt", "n": 164, "bucket": "in_context", "serve": 3.376839932999701, "request_tokens": 40, "answer_tokens": 67, "gold": 1.0}
+{"phase": "keep_prompt", "n": 165, "bucket": "other", "serve": 12.884115509999901, "request_tokens": 17, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 166, "bucket": "in_context", "serve": 4.468682941999759, "request_tokens": 82, "answer_tokens": 88, "gold": 1.0}
+{"phase": "keep_prompt", "n": 167, "bucket": "in_context", "serve": 3.790866342999834, "request_tokens": 60, "answer_tokens": 75, "gold": 1.0}
+{"phase": "keep_prompt", "n": 168, "bucket": "other", "serve": 2.7224692380000306, "request_tokens": 15, "answer_tokens": 54, "gold": 0.0}
+{"phase": "keep_prompt", "n": 169, "bucket": "in_context", "serve": 4.49208663599984, "request_tokens": 51, "answer_tokens": 89, "gold": 0.0}
+{"phase": "keep_prompt", "n": 170, "bucket": "in_context", "serve": 5.484150079000301, "request_tokens": 43, "answer_tokens": 109, "gold": 1.0}
+{"phase": "keep_prompt", "n": 171, "bucket": "in_context", "serve": 4.109903505999682, "request_tokens": 75, "answer_tokens": 81, "gold": 1.0}
+{"phase": "keep_prompt", "n": 172, "bucket": "in_context", "serve": 2.529873274000238, "request_tokens": 31, "answer_tokens": 50, "gold": 1.0}
+{"phase": "keep_prompt", "n": 173, "bucket": "in_context", "serve": 6.272115966000001, "request_tokens": 73, "answer_tokens": 124, "gold": 1.0}
+{"phase": "keep_prompt", "n": 174, "bucket": "in_context", "serve": 3.133615601999736, "request_tokens": 47, "answer_tokens": 62, "gold": 1.0}
+{"phase": "keep_prompt", "n": 175, "bucket": "in_context", "serve": 4.2635213159996965, "request_tokens": 74, "answer_tokens": 84, "gold": 1.0}
+{"phase": "keep_prompt", "n": 176, "bucket": "in_context", "serve": 7.36346232599999, "request_tokens": 63, "answer_tokens": 146, "gold": 1.0}
+{"phase": "keep_prompt", "n": 177, "bucket": "in_context", "serve": 6.245718674000273, "request_tokens": 51, "answer_tokens": 124, "gold": 1.0}
+{"phase": "keep_prompt", "n": 178, "bucket": "in_context", "serve": 8.821868107999762, "request_tokens": 89, "answer_tokens": 174, "gold": 1.0}
+{"phase": "keep_prompt", "n": 179, "bucket": "in_context", "serve": 4.078810540000177, "request_tokens": 40, "answer_tokens": 81, "gold": 1.0}
+{"phase": "keep_prompt", "n": 180, "bucket": "in_context", "serve": 2.9269218220001676, "request_tokens": 33, "answer_tokens": 58, "gold": 1.0}
+{"phase": "keep_prompt", "n": 181, "bucket": "in_context", "serve": 4.483257159999994, "request_tokens": 49, "answer_tokens": 89, "gold": 1.0}
+{"phase": "keep_prompt", "n": 182, "bucket": "other", "serve": 6.716039482999804, "request_tokens": 22, "answer_tokens": 134, "gold": 0.0}
+{"phase": "keep_prompt", "n": 183, "bucket": "in_context", "serve": 5.042771944999913, "request_tokens": 55, "answer_tokens": 100, "gold": 1.0}
+{"phase": "keep_prompt", "n": 184, "bucket": "in_context", "serve": 7.037947466999867, "request_tokens": 76, "answer_tokens": 139, "gold": 1.0}
+{"phase": "keep_prompt", "n": 185, "bucket": "in_context", "serve": 7.25731046699957, "request_tokens": 91, "answer_tokens": 143, "gold": 1.0}
+{"phase": "keep_prompt", "n": 186, "bucket": "other", "serve": 12.902755590000197, "request_tokens": 19, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 187, "bucket": "in_context", "serve": 6.058723518000079, "request_tokens": 63, "answer_tokens": 120, "gold": 1.0}
+{"phase": "keep_prompt", "n": 188, "bucket": "in_context", "serve": 3.5911250780000046, "request_tokens": 57, "answer_tokens": 71, "gold": 1.0}
+{"phase": "keep_prompt", "n": 189, "bucket": "other", "serve": 0.9909671760001402, "request_tokens": 15, "answer_tokens": 19, "gold": 0.0}
+{"phase": "keep_prompt", "n": 190, "bucket": "in_context", "serve": 2.735960232999787, "request_tokens": 43, "answer_tokens": 54, "gold": 0.0}
+{"phase": "keep_prompt", "n": 191, "bucket": "in_context", "serve": 5.6622109799996, "request_tokens": 66, "answer_tokens": 112, "gold": 1.0}
+{"phase": "keep_prompt", "n": 192, "bucket": "in_context", "serve": 8.382162422999954, "request_tokens": 99, "answer_tokens": 165, "gold": 1.0}
+{"phase": "keep_prompt", "n": 193, "bucket": "other", "serve": 7.024654355999701, "request_tokens": 22, "answer_tokens": 140, "gold": 0.0}
+{"phase": "keep_prompt", "n": 194, "bucket": "in_context", "serve": 6.199830206000115, "request_tokens": 54, "answer_tokens": 123, "gold": 1.0}
+{"phase": "keep_prompt", "n": 195, "bucket": "in_context", "serve": 12.191405572999884, "request_tokens": 78, "answer_tokens": 240, "gold": 1.0}
+{"phase": "keep_prompt", "n": 196, "bucket": "other", "serve": 12.907955235999907, "request_tokens": 23, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 197, "bucket": "in_context", "serve": 6.299795233000168, "request_tokens": 54, "answer_tokens": 125, "gold": 1.0}
+{"phase": "keep_prompt", "n": 198, "bucket": "in_context", "serve": 8.40633253299984, "request_tokens": 81, "answer_tokens": 166, "gold": 1.0}
+{"phase": "keep_prompt", "n": 199, "bucket": "in_context", "serve": 3.78499448499997, "request_tokens": 52, "answer_tokens": 75, "gold": 1.0}
+{"phase": "keep_prompt", "n": 200, "bucket": "in_context", "serve": 9.360211250999782, "request_tokens": 72, "answer_tokens": 185, "gold": 1.0}
+{"phase": "keep_prompt", "n": 201, "bucket": "in_context", "serve": 2.9824833859997852, "request_tokens": 43, "answer_tokens": 59, "gold": 1.0}
+{"phase": "keep_prompt", "n": 202, "bucket": "in_context", "serve": 5.747585008999977, "request_tokens": 58, "answer_tokens": 114, "gold": 1.0}
+{"phase": "keep_prompt", "n": 203, "bucket": "other", "serve": 12.870687672999793, "request_tokens": 11, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 204, "bucket": "in_context", "serve": 5.7780967920002695, "request_tokens": 86, "answer_tokens": 114, "gold": 1.0}
+{"phase": "keep_prompt", "n": 205, "bucket": "in_context", "serve": 3.2301826509997227, "request_tokens": 45, "answer_tokens": 64, "gold": 1.0}
+{"phase": "keep_prompt", "n": 206, "bucket": "in_context", "serve": 4.024517147000097, "request_tokens": 39, "answer_tokens": 80, "gold": 1.0}
+{"phase": "keep_prompt", "n": 207, "bucket": "in_context", "serve": 8.877148821999981, "request_tokens": 126, "answer_tokens": 174, "gold": 1.0}
+{"phase": "keep_prompt", "n": 208, "bucket": "in_context", "serve": 6.4266425179998805, "request_tokens": 76, "answer_tokens": 127, "gold": 1.0}
+{"phase": "keep_prompt", "n": 209, "bucket": "other", "serve": 12.887647203000142, "request_tokens": 18, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 210, "bucket": "in_context", "serve": 5.918623643000046, "request_tokens": 74, "answer_tokens": 117, "gold": 1.0}
+{"phase": "keep_prompt", "n": 211, "bucket": "other", "serve": 1.5345626580001408, "request_tokens": 17, "answer_tokens": 30, "gold": 0.0}
+{"phase": "keep_prompt", "n": 212, "bucket": "in_context", "serve": 4.686858652999945, "request_tokens": 53, "answer_tokens": 93, "gold": 1.0}
+{"phase": "keep_prompt", "n": 213, "bucket": "other", "serve": 12.896519558999898, "request_tokens": 17, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 214, "bucket": "in_context", "serve": 9.466262711999661, "request_tokens": 107, "answer_tokens": 186, "gold": 1.0}
+{"phase": "keep_prompt", "n": 215, "bucket": "in_context", "serve": 7.241161439999814, "request_tokens": 81, "answer_tokens": 143, "gold": 0.0}
+{"phase": "keep_prompt", "n": 216, "bucket": "in_context", "serve": 3.980311382000309, "request_tokens": 46, "answer_tokens": 79, "gold": 1.0}
+{"phase": "keep_prompt", "n": 217, "bucket": "in_context", "serve": 7.6019628560002275, "request_tokens": 44, "answer_tokens": 151, "gold": 1.0}
+{"phase": "keep_prompt", "n": 218, "bucket": "in_context", "serve": 3.6853150340002685, "request_tokens": 56, "answer_tokens": 73, "gold": 1.0}
+{"phase": "keep_prompt", "n": 219, "bucket": "in_context", "serve": 8.43681509399994, "request_tokens": 106, "answer_tokens": 166, "gold": 1.0}
+{"phase": "keep_prompt", "n": 220, "bucket": "in_context", "serve": 3.7731179630000042, "request_tokens": 33, "answer_tokens": 75, "gold": 1.0}
+{"phase": "keep_prompt", "n": 221, "bucket": "in_context", "serve": 3.628022421999958, "request_tokens": 40, "answer_tokens": 72, "gold": 1.0}
+{"phase": "keep_prompt", "n": 222, "bucket": "other", "serve": 12.883082005999768, "request_tokens": 14, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 223, "bucket": "in_context", "serve": 7.408585822000077, "request_tokens": 96, "answer_tokens": 146, "gold": 1.0}
+{"phase": "keep_prompt", "n": 224, "bucket": "other", "serve": 12.894405936999647, "request_tokens": 21, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 225, "bucket": "in_context", "serve": 6.395678183999735, "request_tokens": 49, "answer_tokens": 127, "gold": 1.0}
+{"phase": "keep_prompt", "n": 226, "bucket": "in_context", "serve": 4.499009899000157, "request_tokens": 63, "answer_tokens": 89, "gold": 1.0}
+{"phase": "keep_prompt", "n": 227, "bucket": "in_context", "serve": 4.99763603700012, "request_tokens": 57, "answer_tokens": 99, "gold": 1.0}
+{"phase": "keep_prompt", "n": 228, "bucket": "in_context", "serve": 6.412393076000171, "request_tokens": 63, "answer_tokens": 127, "gold": 1.0}
+{"phase": "keep_prompt", "n": 229, "bucket": "in_context", "serve": 2.5917019989997243, "request_tokens": 61, "answer_tokens": 51, "gold": 0.0}
+{"phase": "keep_prompt", "n": 230, "bucket": "in_context", "serve": 4.329405839000174, "request_tokens": 92, "answer_tokens": 85, "gold": 1.0}
+{"phase": "keep_prompt", "n": 231, "bucket": "in_context", "serve": 3.8832045600001948, "request_tokens": 52, "answer_tokens": 77, "gold": 1.0}
+{"phase": "keep_prompt", "n": 232, "bucket": "in_context", "serve": 5.3483743670003605, "request_tokens": 57, "answer_tokens": 106, "gold": 1.0}
+{"phase": "keep_prompt", "n": 233, "bucket": "in_context", "serve": 7.550626717999876, "request_tokens": 79, "answer_tokens": 149, "gold": 1.0}
+{"phase": "keep_prompt", "n": 234, "bucket": "other", "serve": 12.906227536999722, "request_tokens": 23, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 235, "bucket": "in_context", "serve": 4.713615237999875, "request_tokens": 75, "answer_tokens": 93, "gold": 1.0}
+{"phase": "keep_prompt", "n": 236, "bucket": "in_context", "serve": 4.771051873000033, "request_tokens": 34, "answer_tokens": 95, "gold": 1.0}
+{"phase": "keep_prompt", "n": 237, "bucket": "in_context", "serve": 3.0323861800002305, "request_tokens": 43, "answer_tokens": 60, "gold": 1.0}
+{"phase": "keep_prompt", "n": 238, "bucket": "in_context", "serve": 4.1553197369999, "request_tokens": 69, "answer_tokens": 82, "gold": 1.0}
+{"phase": "keep_prompt", "n": 239, "bucket": "in_context", "serve": 2.0897029679999832, "request_tokens": 47, "answer_tokens": 41, "gold": 1.0}
+{"phase": "keep_prompt", "n": 240, "bucket": "other", "serve": 12.903940447999958, "request_tokens": 32, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 241, "bucket": "in_context", "serve": 10.68634257299982, "request_tokens": 105, "answer_tokens": 210, "gold": 0.0}
+{"phase": "keep_prompt", "n": 242, "bucket": "other", "serve": 12.881121094999799, "request_tokens": 18, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 243, "bucket": "in_context", "serve": 8.999348886000007, "request_tokens": 108, "answer_tokens": 177, "gold": 1.0}
+{"phase": "keep_prompt", "n": 244, "bucket": "in_context", "serve": 8.260643496999819, "request_tokens": 89, "answer_tokens": 163, "gold": 1.0}
+{"phase": "keep_prompt", "n": 245, "bucket": "other", "serve": 12.887503280000146, "request_tokens": 15, "answer_tokens": 256, "gold": 0.0}
+{"phase": "keep_prompt", "n": 246, "bucket": "in_context", "serve": 7.292108877999908, "request_tokens": 86, "answer_tokens": 144, "gold": 1.0}
+{"phase": "keep_prompt", "n": 247, "bucket": "in_context", "serve": 4.542720432999886, "request_tokens": 50, "answer_tokens": 90, "gold": 1.0}
+{"phase": "keep_prompt", "n": 248, "bucket": "in_context", "serve": 3.6734252229998674, "request_tokens": 32, "answer_tokens": 73, "gold": 1.0}
+{"phase": "keep_prompt", "n": 249, "bucket": "in_context", "serve": 5.332129062999684, "request_tokens": 43, "answer_tokens": 106, "gold": 1.0}
+{"phase": "keep_prompt", "n": 250, "bucket": "in_context", "serve": 5.414435504999801, "request_tokens": 71, "answer_tokens": 107, "gold": 1.0}
+{"phase": "ours", "n": 1, "bucket": "in_context", "serve": 5.312697972000024, "record": 1.3351791760001106, "answer_tokens": 105, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 2, "bucket": "other", "serve": 12.890532635, "record": 1.320813403000102, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 3, "bucket": "in_context", "serve": 3.1863990490001015, "record": 0.05066326199994364, "answer_tokens": 63, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 4, "bucket": "in_context", "serve": 4.691783577000024, "record": 0.05315703499991287, "answer_tokens": 93, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 5, "bucket": "in_context", "serve": 8.656823648999762, "record": 0.06343534000006912, "answer_tokens": 171, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 6, "bucket": "in_context", "serve": 5.75196814400033, "record": 0.056290284999704454, "answer_tokens": 110, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 7, "bucket": "other", "serve": 5.407109845999912, "record": 0.051794926000184205, "answer_tokens": 108, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 8, "bucket": "in_context", "serve": 5.041212947000076, "record": 0.05429681899977368, "answer_tokens": 100, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 9, "bucket": "in_context", "serve": 2.739195834000384, "record": 0.05455315500012148, "answer_tokens": 54, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 10, "bucket": "other", "serve": 1.3896060570000373, "record": 0.04527705199961929, "probe": 0.0699906730001203, "agree": 0.7037037014961243, "answer_tokens": 27, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 11, "bucket": "other", "serve": 12.902433107999968, "record": 0.06585811300010391, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 12, "bucket": "in_context", "serve": 13.030661557000258, "record": 0.07120672100018055, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 13, "bucket": "in_context", "serve": 2.9164057770003637, "record": 0.05101069900001676, "answer_tokens": 57, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 14, "bucket": "other", "serve": 13.00298427000007, "record": 0.06547305599997344, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 15, "bucket": "other", "serve": 12.904136934000235, "record": 0.06785624700023618, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 16, "bucket": "in_context", "serve": 6.085428601999865, "record": 0.0586051549998956, "answer_tokens": 120, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 17, "bucket": "in_context", "serve": 3.105602003000058, "record": 0.0508002330002455, "answer_tokens": 61, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 18, "bucket": "other", "serve": 1.091362628999832, "record": 0.046309315000144124, "answer_tokens": 21, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 19, "bucket": "other", "serve": 12.901028527000108, "record": 0.06697086899976057, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 20, "bucket": "in_context", "serve": 3.9776055760003146, "record": 0.051769114999842714, "probe": 0.086033124000096, "agree": 0.9367088675498962, "answer_tokens": 79, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 21, "bucket": "in_context", "serve": 9.464443598999878, "record": 0.06827357699967251, "answer_tokens": 182, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 22, "bucket": "in_context", "serve": 3.4358383020003203, "record": 0.050853705999998056, "answer_tokens": 68, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 23, "bucket": "in_context", "serve": 1.8427368570000908, "record": 0.04851179300021613, "answer_tokens": 36, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 24, "bucket": "in_context", "serve": 3.9280764800000725, "record": 0.05122632099983093, "answer_tokens": 78, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 25, "bucket": "in_context", "serve": 3.678654073999951, "record": 0.053390238999782014, "solve": 5.732077667999874, "answer_tokens": 73, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 26, "bucket": "in_context", "serve": 4.7433171379998385, "record": 0.05342728999994506, "answer_tokens": 94, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 27, "bucket": "in_context", "serve": 7.132964170000378, "record": 0.0594884639999691, "answer_tokens": 141, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 28, "bucket": "in_context", "serve": 6.431460845999936, "record": 0.05665701199995965, "answer_tokens": 128, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 29, "bucket": "in_context", "serve": 4.783076859000175, "record": 0.05263116300011461, "answer_tokens": 95, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 30, "bucket": "in_context", "serve": 4.740326280999852, "record": 0.053267267999672185, "probe": 0.10692399199979263, "agree": 0.9680850505828857, "answer_tokens": 94, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 31, "bucket": "in_context", "serve": 2.6852506810000705, "record": 0.0485675629997786, "answer_tokens": 53, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 32, "bucket": "in_context", "serve": 13.059591361999992, "record": 0.07407043400007751, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 33, "bucket": "other", "serve": 10.80364845000031, "record": 0.0631971549996706, "answer_tokens": 211, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 34, "bucket": "other", "serve": 12.876668364000125, "record": 0.0664597469999535, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 35, "bucket": "in_context", "serve": 5.854147383000054, "record": 0.056503887999951985, "answer_tokens": 116, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 36, "bucket": "in_context", "serve": 4.942061783000099, "record": 0.053982852999979514, "answer_tokens": 98, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 37, "bucket": "in_context", "serve": 3.033776249999846, "record": 0.050095927999791456, "answer_tokens": 60, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 38, "bucket": "other", "serve": 12.889806012000008, "record": 0.06697929800020574, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 39, "bucket": "in_context", "serve": 5.659202660000119, "record": 0.05654569899979833, "answer_tokens": 108, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 40, "bucket": "other", "serve": 12.881452838999849, "record": 0.06602628700011337, "probe": 0.15381260999993174, "agree": 0.8203125, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 41, "bucket": "in_context", "serve": 3.075822232000064, "record": 0.04950467499975275, "answer_tokens": 61, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 42, "bucket": "in_context", "serve": 3.619333763999748, "record": 0.049825201999738056, "answer_tokens": 72, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 43, "bucket": "in_context", "serve": 6.4803901220002444, "record": 0.059019059000092966, "answer_tokens": 129, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 44, "bucket": "in_context", "serve": 5.93197499200005, "record": 0.05726053999978831, "answer_tokens": 117, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 45, "bucket": "in_context", "serve": 10.715943637000237, "record": 0.06933433399990463, "answer_tokens": 211, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 46, "bucket": "in_context", "serve": 5.981227518000196, "record": 0.05749498599971048, "answer_tokens": 118, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 47, "bucket": "in_context", "serve": 3.6318428159997893, "record": 0.05083429999967848, "answer_tokens": 72, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 48, "bucket": "in_context", "serve": 3.1852639140001884, "record": 0.04955960200004483, "answer_tokens": 63, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 49, "bucket": "in_context", "serve": 3.3746306190000723, "record": 0.04916391400001885, "answer_tokens": 63, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 50, "bucket": "in_context", "serve": 2.8795650689999093, "record": 0.04844667699990168, "probe": 0.08536493400015388, "agree": 0.9649122953414917, "solve": 5.69731653000008, "answer_tokens": 57, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 51, "bucket": "in_context", "serve": 5.629191241000171, "record": 0.05669955699977436, "answer_tokens": 111, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 52, "bucket": "in_context", "serve": 4.2424131490001855, "record": 0.05246502599993619, "answer_tokens": 84, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 53, "bucket": "other", "serve": 5.910548703999666, "record": 0.05379041500009407, "answer_tokens": 118, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 54, "bucket": "in_context", "serve": 6.424719011999969, "record": 0.056291628000053606, "answer_tokens": 127, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 55, "bucket": "in_context", "serve": 3.2805801760000577, "record": 0.047478438000325696, "answer_tokens": 65, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 56, "bucket": "in_context", "serve": 4.4600065610002275, "record": 0.05362206200015862, "answer_tokens": 88, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 57, "bucket": "in_context", "serve": 5.18818076000025, "record": 0.05321669300019494, "answer_tokens": 103, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 58, "bucket": "in_context", "serve": 4.839571907999925, "record": 0.05154375500023889, "answer_tokens": 96, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 59, "bucket": "in_context", "serve": 3.2327364010002384, "record": 0.05043194099971515, "answer_tokens": 64, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 60, "bucket": "in_context", "serve": 4.9678344100002505, "record": 0.05117059699978199, "probe": 0.10531886899980236, "agree": 0.96875, "answer_tokens": 96, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 61, "bucket": "in_context", "serve": 2.5891722589999517, "record": 0.0464883260001443, "answer_tokens": 51, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 62, "bucket": "in_context", "serve": 4.788570815000185, "record": 0.05308758899991517, "answer_tokens": 95, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 63, "bucket": "in_context", "serve": 3.2269517650001944, "record": 0.04900386000008439, "answer_tokens": 64, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 64, "bucket": "in_context", "serve": 5.43142877199989, "record": 0.053936787999646185, "answer_tokens": 108, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 65, "bucket": "in_context", "serve": 3.330020717000025, "record": 0.049639033999937965, "answer_tokens": 66, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 66, "bucket": "other", "serve": 12.895557770999858, "record": 0.06706148400007805, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 67, "bucket": "in_context", "serve": 3.4340018960001544, "record": 0.05017731499992806, "answer_tokens": 68, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 68, "bucket": "in_context", "serve": 4.07890272800023, "record": 0.052425314000174694, "answer_tokens": 81, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 69, "bucket": "in_context", "serve": 3.1320592130000477, "record": 0.04926480599988281, "answer_tokens": 62, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 70, "bucket": "in_context", "serve": 4.488188876000095, "record": 0.053727933000118355, "probe": 0.1050813649999327, "agree": 0.932584285736084, "merge": 5.704486604000067, "answer_tokens": 89, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 71, "bucket": "in_context", "serve": 3.8701005190000615, "no_context": true, "answer_tokens": 139, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 72, "bucket": "in_context", "serve": 3.378564646000086, "no_context": true, "answer_tokens": 122, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 73, "bucket": "in_context", "serve": 3.470061692999934, "no_context": true, "answer_tokens": 125, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 74, "bucket": "in_context", "serve": 1.8266286180000861, "no_context": true, "answer_tokens": 66, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 75, "bucket": "in_context", "serve": 3.136680044000059, "no_context": true, "answer_tokens": 114, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 76, "bucket": "other", "serve": 7.04312232600023, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 77, "bucket": "in_context", "serve": 3.293522628000119, "no_context": true, "answer_tokens": 119, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 78, "bucket": "in_context", "serve": 3.40679061200035, "no_context": true, "answer_tokens": 124, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 79, "bucket": "in_context", "serve": 1.6241010240000833, "no_context": true, "answer_tokens": 59, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 80, "bucket": "in_context", "serve": 7.116542639999807, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 0.0}
+{"phase": "ours", "n": 81, "bucket": "in_context", "serve": 7.103632947999813, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 0.0}
+{"phase": "ours", "n": 82, "bucket": "in_context", "serve": 2.440880309000022, "no_context": true, "answer_tokens": 89, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 83, "bucket": "in_context", "serve": 2.4016852940003446, "no_context": true, "answer_tokens": 86, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 84, "bucket": "in_context", "serve": 3.5537324500000977, "no_context": true, "answer_tokens": 129, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 85, "bucket": "in_context", "serve": 4.22933894300013, "no_context": true, "answer_tokens": 151, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 86, "bucket": "in_context", "serve": 2.5420267770000464, "no_context": true, "answer_tokens": 92, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 87, "bucket": "in_context", "serve": 2.6724666469999647, "no_context": true, "answer_tokens": 97, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 88, "bucket": "other", "serve": 7.054409132999808, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 89, "bucket": "other", "serve": 7.048319080000056, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 90, "bucket": "in_context", "serve": 2.727187122000032, "no_context": true, "answer_tokens": 99, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 91, "bucket": "other", "serve": 7.044009884999923, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 92, "bucket": "in_context", "serve": 5.401820024999779, "no_context": true, "answer_tokens": 197, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 93, "bucket": "in_context", "serve": 1.6003499349999402, "no_context": true, "answer_tokens": 58, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 94, "bucket": "in_context", "serve": 4.074047393000001, "no_context": true, "answer_tokens": 148, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 95, "bucket": "other", "serve": 0.9733875839997381, "no_context": true, "answer_tokens": 35, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 96, "bucket": "in_context", "serve": 2.5992354179998074, "no_context": true, "answer_tokens": 94, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 97, "bucket": "in_context", "serve": 7.10381954200011, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 0.0}
+{"phase": "ours", "n": 98, "bucket": "in_context", "serve": 2.5579522590001034, "no_context": true, "answer_tokens": 93, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 99, "bucket": "in_context", "serve": 2.220850173999679, "no_context": true, "answer_tokens": 81, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 100, "bucket": "other", "serve": 7.043122851000135, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 101, "bucket": "in_context", "serve": 1.64932294800019, "no_context": true, "answer_tokens": 60, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 102, "bucket": "in_context", "serve": 5.353497829000389, "no_context": true, "answer_tokens": 192, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 103, "bucket": "in_context", "serve": 6.035742822999964, "no_context": true, "answer_tokens": 218, "gold": 0.0, "same_as_reference": 0.0}
+{"phase": "ours", "n": 104, "bucket": "in_context", "serve": 3.215121803999864, "no_context": true, "answer_tokens": 117, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 105, "bucket": "other", "serve": 1.2419354220000969, "no_context": true, "answer_tokens": 45, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 106, "bucket": "other", "serve": 7.0373704429998725, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 107, "bucket": "in_context", "serve": 1.5168399720000707, "no_context": true, "answer_tokens": 55, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 108, "bucket": "in_context", "serve": 5.897607723999954, "no_context": true, "answer_tokens": 212, "gold": 0.0, "same_as_reference": 0.0}
+{"phase": "ours", "n": 109, "bucket": "other", "serve": 7.041488453999591, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 110, "bucket": "other", "serve": 1.5671897869997338, "no_context": true, "answer_tokens": 57, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 111, "bucket": "in_context", "serve": 2.9010016939996603, "no_context": true, "answer_tokens": 105, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 112, "bucket": "in_context", "serve": 3.0496757450000587, "no_context": true, "answer_tokens": 111, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 113, "bucket": "other", "serve": 7.037088738999955, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 114, "bucket": "in_context", "serve": 3.7675293209999836, "no_context": true, "answer_tokens": 137, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 115, "bucket": "in_context", "serve": 2.5400804249998146, "no_context": true, "answer_tokens": 92, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 116, "bucket": "in_context", "serve": 3.101823557999978, "no_context": true, "answer_tokens": 113, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 117, "bucket": "other", "serve": 4.403252565999992, "no_context": true, "answer_tokens": 161, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 118, "bucket": "in_context", "serve": 2.6465266019999945, "no_context": true, "answer_tokens": 96, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 119, "bucket": "in_context", "serve": 6.938227750000351, "no_context": true, "answer_tokens": 249, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 120, "bucket": "in_context", "serve": 2.639436275999742, "no_context": true, "answer_tokens": 96, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 121, "bucket": "in_context", "serve": 1.7063033070003257, "no_context": true, "answer_tokens": 62, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 122, "bucket": "in_context", "serve": 3.7135502070000257, "no_context": true, "answer_tokens": 135, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 123, "bucket": "other", "serve": 2.107051488000252, "no_context": true, "answer_tokens": 77, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 124, "bucket": "in_context", "serve": 2.782171956000184, "no_context": true, "answer_tokens": 100, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 125, "bucket": "in_context", "serve": 2.5010909709999396, "no_context": true, "answer_tokens": 91, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 126, "bucket": "in_context", "serve": 3.9549943820002227, "no_context": true, "answer_tokens": 143, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 127, "bucket": "in_context", "serve": 7.0687464620000355, "no_context": true, "answer_tokens": 256, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 128, "bucket": "in_context", "serve": 1.631860055999823, "no_context": true, "answer_tokens": 59, "gold": 0.0, "same_as_reference": 0.0}
+{"phase": "ours", "n": 129, "bucket": "in_context", "serve": 2.9132655220000743, "no_context": true, "answer_tokens": 106, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 130, "bucket": "in_context", "serve": 2.8724003550000816, "no_context": true, "answer_tokens": 104, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 131, "bucket": "in_context", "serve": 3.0957779350001147, "no_context": true, "answer_tokens": 112, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 132, "bucket": "in_context", "serve": 7.073306383000272, "no_context": true, "answer_tokens": 256, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 133, "bucket": "in_context", "serve": 3.301906818000134, "no_context": true, "answer_tokens": 120, "gold": 0.0, "same_as_reference": 0.0}
+{"phase": "ours", "n": 134, "bucket": "in_context", "serve": 2.1417934900000546, "no_context": true, "answer_tokens": 78, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 135, "bucket": "in_context", "serve": 2.4621209360002467, "no_context": true, "answer_tokens": 89, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 136, "bucket": "other", "serve": 3.6617437800000516, "no_context": true, "answer_tokens": 134, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 137, "bucket": "in_context", "serve": 1.8687250509997284, "no_context": true, "answer_tokens": 68, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 138, "bucket": "other", "serve": 0.7036479139997027, "no_context": true, "answer_tokens": 25, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 139, "bucket": "in_context", "serve": 1.897831648999727, "no_context": true, "answer_tokens": 69, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 140, "bucket": "in_context", "serve": 4.374499775000004, "no_context": true, "answer_tokens": 159, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 141, "bucket": "in_context", "serve": 3.980631576000178, "no_context": true, "answer_tokens": 145, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 142, "bucket": "in_context", "serve": 2.44452684099997, "no_context": true, "answer_tokens": 89, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 143, "bucket": "other", "serve": 2.5643171889996665, "no_context": true, "answer_tokens": 94, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 144, "bucket": "in_context", "serve": 3.24238964199958, "no_context": true, "answer_tokens": 118, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 145, "bucket": "in_context", "serve": 7.062323639999704, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 146, "bucket": "in_context", "serve": 4.362194824999733, "no_context": true, "answer_tokens": 158, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 147, "bucket": "in_context", "serve": 2.4292219650001243, "no_context": true, "answer_tokens": 86, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 148, "bucket": "in_context", "serve": 1.9454731739997442, "no_context": true, "answer_tokens": 70, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 149, "bucket": "in_context", "serve": 4.285795229000087, "no_context": true, "answer_tokens": 153, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 150, "bucket": "in_context", "serve": 4.745025822000116, "no_context": true, "answer_tokens": 171, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 151, "bucket": "in_context", "serve": 3.688246812000216, "no_context": true, "answer_tokens": 132, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 152, "bucket": "other", "serve": 7.066923572999713, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 153, "bucket": "in_context", "serve": 3.5129753759997584, "no_context": true, "answer_tokens": 128, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 154, "bucket": "in_context", "serve": 3.417629025000224, "no_context": true, "answer_tokens": 122, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 155, "bucket": "in_context", "serve": 3.606211672000427, "no_context": true, "answer_tokens": 130, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 156, "bucket": "in_context", "serve": 2.1354436599999644, "no_context": true, "answer_tokens": 77, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 157, "bucket": "in_context", "serve": 2.6996929279998767, "no_context": true, "answer_tokens": 97, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 158, "bucket": "in_context", "serve": 3.2011443480000707, "no_context": true, "answer_tokens": 116, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 159, "bucket": "in_context", "serve": 2.3712428439998803, "no_context": true, "answer_tokens": 86, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 160, "bucket": "other", "serve": 7.075136193999697, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 161, "bucket": "other", "serve": 7.031407904000389, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 162, "bucket": "in_context", "serve": 4.113139562000015, "no_context": true, "answer_tokens": 149, "gold": 0.0, "same_as_reference": 0.0}
+{"phase": "ours", "n": 163, "bucket": "in_context", "serve": 3.8295530909999798, "no_context": true, "answer_tokens": 138, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 164, "bucket": "in_context", "serve": 2.7272581230004107, "no_context": true, "answer_tokens": 99, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 165, "bucket": "other", "serve": 4.407044988000052, "no_context": true, "answer_tokens": 161, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 166, "bucket": "in_context", "serve": 2.716870894999829, "no_context": true, "answer_tokens": 98, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 167, "bucket": "in_context", "serve": 3.1151254100000187, "no_context": true, "answer_tokens": 113, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 168, "bucket": "other", "serve": 4.486482093999712, "no_context": true, "answer_tokens": 164, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 169, "bucket": "in_context", "serve": 2.77440926700001, "no_context": true, "answer_tokens": 101, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 170, "bucket": "in_context", "serve": 3.270409883999946, "no_context": true, "answer_tokens": 119, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 171, "bucket": "in_context", "serve": 2.243485691999922, "no_context": true, "answer_tokens": 81, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 172, "bucket": "in_context", "serve": 1.9820825189999596, "no_context": true, "answer_tokens": 72, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 173, "bucket": "in_context", "serve": 4.636547464000159, "no_context": true, "answer_tokens": 168, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 174, "bucket": "in_context", "serve": 1.6807202800000596, "no_context": true, "answer_tokens": 61, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 175, "bucket": "in_context", "serve": 2.830855842999881, "no_context": true, "answer_tokens": 102, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 176, "bucket": "in_context", "serve": 4.022725032999915, "no_context": true, "answer_tokens": 146, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 177, "bucket": "in_context", "serve": 3.465089772999818, "no_context": true, "answer_tokens": 126, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 178, "bucket": "in_context", "serve": 5.141118759999699, "no_context": true, "answer_tokens": 185, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 179, "bucket": "in_context", "serve": 7.083609732000241, "no_context": true, "answer_tokens": 256, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 180, "bucket": "in_context", "serve": 1.5427718840001035, "no_context": true, "answer_tokens": 56, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 181, "bucket": "in_context", "serve": 4.210545072000059, "no_context": true, "answer_tokens": 153, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 182, "bucket": "other", "serve": 1.650995087999945, "no_context": true, "answer_tokens": 60, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 183, "bucket": "in_context", "serve": 2.292756563000239, "no_context": true, "answer_tokens": 82, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 184, "bucket": "in_context", "serve": 2.643090435999966, "no_context": true, "answer_tokens": 95, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 185, "bucket": "in_context", "serve": 3.9132767829996737, "no_context": true, "answer_tokens": 141, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 186, "bucket": "other", "serve": 7.050304260999837, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 187, "bucket": "in_context", "serve": 3.308693503000086, "no_context": true, "answer_tokens": 120, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 188, "bucket": "in_context", "serve": 2.148877817000084, "no_context": true, "answer_tokens": 78, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 189, "bucket": "other", "serve": 7.034958354000082, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 190, "bucket": "in_context", "serve": 1.761032091999823, "no_context": true, "answer_tokens": 64, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 191, "bucket": "in_context", "serve": 3.1698189369999454, "no_context": true, "answer_tokens": 115, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 192, "bucket": "in_context", "serve": 6.25331369200012, "no_context": true, "answer_tokens": 224, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 193, "bucket": "other", "serve": 7.043597473999853, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 194, "bucket": "in_context", "serve": 7.125897007999811, "no_context": true, "answer_tokens": 256, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 195, "bucket": "in_context", "serve": 6.505622904999655, "no_context": true, "answer_tokens": 232, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 196, "bucket": "other", "serve": 7.068426896999881, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 197, "bucket": "in_context", "serve": 5.003023451999979, "no_context": true, "answer_tokens": 180, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 198, "bucket": "in_context", "serve": 2.441853342000286, "no_context": true, "answer_tokens": 88, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 199, "bucket": "in_context", "serve": 2.3909968770003616, "no_context": true, "answer_tokens": 87, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 200, "bucket": "in_context", "serve": 3.478454985999633, "no_context": true, "answer_tokens": 126, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 201, "bucket": "in_context", "serve": 1.6261866739996549, "no_context": true, "answer_tokens": 59, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 202, "bucket": "in_context", "serve": 2.945692332999897, "no_context": true, "answer_tokens": 107, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 203, "bucket": "other", "serve": 7.030775581999478, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 204, "bucket": "in_context", "serve": 4.263761098000032, "no_context": true, "answer_tokens": 154, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 205, "bucket": "in_context", "serve": 2.2775690589996884, "no_context": true, "answer_tokens": 83, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 206, "bucket": "in_context", "serve": 7.0983223040002486, "no_context": true, "answer_tokens": 256, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 207, "bucket": "in_context", "serve": 4.001465307000217, "no_context": true, "answer_tokens": 143, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 208, "bucket": "in_context", "serve": 3.1785214390001784, "no_context": true, "answer_tokens": 115, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 209, "bucket": "other", "serve": 7.056406413999866, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 210, "bucket": "in_context", "serve": 2.714124004000041, "no_context": true, "answer_tokens": 98, "gold": 0.0, "same_as_reference": 0.0}
+{"phase": "ours", "n": 211, "bucket": "other", "serve": 7.0458942949999255, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 212, "bucket": "in_context", "serve": 4.83352920499965, "no_context": true, "answer_tokens": 175, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 213, "bucket": "other", "serve": 7.050629927000045, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 214, "bucket": "in_context", "serve": 7.1913417340001615, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 0.0}
+{"phase": "ours", "n": 215, "bucket": "in_context", "serve": 3.7603688289991624, "no_context": true, "answer_tokens": 136, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 216, "bucket": "in_context", "serve": 1.7886407370006054, "no_context": true, "answer_tokens": 65, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 217, "bucket": "in_context", "serve": 3.268000690000008, "no_context": true, "answer_tokens": 118, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 218, "bucket": "in_context", "serve": 2.373811200000091, "no_context": true, "answer_tokens": 86, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 219, "bucket": "in_context", "serve": 4.651135314000385, "no_context": true, "answer_tokens": 167, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 220, "bucket": "in_context", "serve": 2.00349149900012, "no_context": true, "answer_tokens": 73, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 221, "bucket": "in_context", "serve": 2.194096979999813, "no_context": true, "answer_tokens": 80, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 222, "bucket": "other", "serve": 7.039385750999827, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 223, "bucket": "in_context", "serve": 5.2259451810004975, "no_context": true, "answer_tokens": 188, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 224, "bucket": "other", "serve": 0.9749158710001211, "no_context": true, "answer_tokens": 35, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 225, "bucket": "in_context", "serve": 3.6801272889997563, "no_context": true, "answer_tokens": 132, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 226, "bucket": "in_context", "serve": 3.059164401000089, "no_context": true, "answer_tokens": 111, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 227, "bucket": "in_context", "serve": 4.432895897999515, "no_context": true, "answer_tokens": 161, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 228, "bucket": "in_context", "serve": 2.97370036600023, "no_context": true, "answer_tokens": 108, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 229, "bucket": "in_context", "serve": 1.357991883000068, "no_context": true, "answer_tokens": 49, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 230, "bucket": "in_context", "serve": 7.153034993999427, "no_context": true, "answer_tokens": 256, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 231, "bucket": "in_context", "serve": 2.228534605999812, "no_context": true, "answer_tokens": 81, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 232, "bucket": "in_context", "serve": 2.539044189999913, "no_context": true, "answer_tokens": 92, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 233, "bucket": "in_context", "serve": 4.789318662000369, "no_context": true, "answer_tokens": 172, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 234, "bucket": "other", "serve": 5.068636281000181, "no_context": true, "answer_tokens": 185, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 235, "bucket": "in_context", "serve": 3.2758043000003454, "no_context": true, "answer_tokens": 118, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 236, "bucket": "in_context", "serve": 2.631111661000432, "no_context": true, "answer_tokens": 96, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 237, "bucket": "in_context", "serve": 1.6037182210002356, "no_context": true, "answer_tokens": 58, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 238, "bucket": "in_context", "serve": 2.3485726399994746, "no_context": true, "answer_tokens": 85, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 239, "bucket": "in_context", "serve": 1.8726024020006662, "no_context": true, "answer_tokens": 67, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 240, "bucket": "other", "serve": 7.059214355999757, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 241, "bucket": "in_context", "serve": 5.803491929999836, "no_context": true, "answer_tokens": 208, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 242, "bucket": "other", "serve": 7.108971194000333, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 243, "bucket": "in_context", "serve": 6.099084179999409, "no_context": true, "answer_tokens": 218, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 244, "bucket": "in_context", "serve": 7.146551761999945, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 0.0}
+{"phase": "ours", "n": 245, "bucket": "other", "serve": 7.049588283000048, "no_context": true, "answer_tokens": 256, "gold": 0.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 246, "bucket": "in_context", "serve": 4.710816570000134, "no_context": true, "answer_tokens": 170, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 247, "bucket": "in_context", "serve": 2.2026088900001923, "no_context": true, "answer_tokens": 80, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 248, "bucket": "in_context", "serve": 1.9793657070003974, "no_context": true, "answer_tokens": 72, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 249, "bucket": "in_context", "serve": 3.3829221730002246, "no_context": true, "answer_tokens": 123, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "ours", "n": 250, "bucket": "in_context", "serve": 2.763928420999946, "no_context": true, "answer_tokens": 100, "gold": 1.0, "same_as_reference": 1.0}
+{"phase": "summary", "switched_after": 70, "probes": [{"n": 10, "agree": 0.7037037014961243, "adapter": false}, {"n": 20, "agree": 0.9367088675498962, "adapter": false}, {"n": 30, "agree": 0.9680850505828857, "adapter": true}, {"n": 40, "agree": 0.8203125, "adapter": true}, {"n": 50, "agree": 0.9649122953414917, "adapter": true}, {"n": 60, "agree": 0.96875, "adapter": true}, {"n": 70, "agree": 0.932584285736084, "adapter": true}]}

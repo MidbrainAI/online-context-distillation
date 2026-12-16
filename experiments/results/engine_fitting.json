@@ -1,0 +1,22 @@
+{
+  "source": "Transcribed experiment summaries; per-request lifecycle logs unavailable",
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "gpu": "NVIDIA L40S",
+  "dtype": "float16",
+  "context_tokens": 3904,
+  "concurrency": 16,
+  "rank": 256,
+  "first_layers": 20,
+  "test_questions": 100,
+  "prompt_accuracy": 0.56,
+  "bare_accuracy": 0.16,
+  "comparison": "Different requests with the same document, equal request counts per arm",
+  "streams": [
+    {"requests": 70, "learning_tokens_s": 285.7, "comparison_tokens_s": 296.5, "adapter_accuracy": [0.39, 0.40], "updates": 44, "update_seconds": 0.61},
+    {"requests": 125, "learning_tokens_s": 290.5, "comparison_tokens_s": 324.3, "adapter_accuracy": [0.42]}
+  ],
+  "separate_warm_prefix_measurement": [
+    {"concurrency": 1, "unmodified_ms_step": 20.9, "recording_graph_without_learning_ms_step": 22.3},
+    {"concurrency": 32, "unmodified_ms_step": 29.0, "recording_graph_without_learning_ms_step": 31.2}
+  ]
+}

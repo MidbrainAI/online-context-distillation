@@ -1,0 +1,18 @@
+{"unit": "sst2", "arm": "ap-teacher (full strength)", "buckets": {"in_context": {"acc": 0.96, "agree": 0.994, "kl": 0.011810645104020311, "n": 500}}, "alpha": 1.0, "seconds": 703}
+{"unit": "sst2", "arm": "local/all", "buckets": {"in_context": {"acc": 0.96, "agree": 0.99, "kl": 0.011798769121151442, "n": 500}}, "lr": 0.0003, "seed": 0, "epoch": 1, "requests_seen": 450, "seconds": 270}
+{"unit": "sst2", "arm": "global/all", "buckets": {"in_context": {"acc": 0.95, "agree": 0.956, "kl": 0.18009267672119442, "n": 500}}, "lr": 5e-05, "seed": 0, "epoch": 1, "requests_seen": 450, "seconds": 222}
+{"unit": "csqa", "arm": "ap-teacher (full strength)", "buckets": {"in_context": {"acc": 0.756, "agree": 0.906, "kl": 0.06908272931345197, "n": 500}}, "alpha": 1.0, "seconds": 1404}
+{"unit": "csqa", "arm": "local/all", "buckets": {"in_context": {"acc": 0.744, "agree": 0.932, "kl": 0.05487390872063561, "n": 500}}, "lr": 0.0003, "seed": 0, "epoch": 1, "requests_seen": 525, "seconds": 736}
+{"unit": "csqa", "arm": "global/all", "buckets": {"in_context": {"acc": 0.206, "agree": 0.234, "kl": 1.3153838492752523, "n": 500}}, "lr": 5e-05, "seed": 0, "epoch": 1, "requests_seen": 525, "seconds": 683}
+{"unit": "sst5", "arm": "ap-teacher (full strength)", "buckets": {"in_context": {"acc": 0.53, "agree": 0.884, "kl": 0.054217549544896736, "n": 500}}, "alpha": 1.0, "seconds": 1045}
+{"unit": "sst5", "arm": "local/all", "buckets": {"in_context": {"acc": 0.552, "agree": 0.876, "kl": 0.06258825087429924, "n": 500}}, "lr": 0.0003, "seed": 0, "epoch": 1, "requests_seen": 525, "seconds": 518}
+{"unit": "sst5", "arm": "global/all", "buckets": {"in_context": {"acc": 0.486, "agree": 0.58, "kl": 0.6900109529077396, "n": 500}}, "lr": 5e-05, "seed": 0, "epoch": 1, "requests_seen": 525, "seconds": 460}
+{"unit": "mrpc", "arm": "ap-teacher (full strength)", "buckets": {"in_context": {"acc": 0.62, "agree": 0.89, "kl": 0.02140842366530204, "n": 500}}, "alpha": 1.0, "seconds": 1064}
+{"unit": "mrpc", "arm": "local/all", "buckets": {"in_context": {"acc": 0.614, "agree": 0.88, "kl": 0.020870803328591304, "n": 500}}, "lr": 0.0003, "seed": 0, "epoch": 1, "requests_seen": 450, "seconds": 405}
+{"unit": "mrpc", "arm": "global/all", "buckets": {"in_context": {"acc": 0.368, "agree": 0.194, "kl": 0.14864429960893993, "n": 500}}, "lr": 5e-05, "seed": 0, "epoch": 1, "requests_seen": 450, "seconds": 362}
+{"unit": "copa", "arm": "ap-teacher (full strength)", "buckets": {"in_context": {"acc": 0.93, "agree": 0.97, "kl": 0.019393821506366708, "n": 100}}, "alpha": 1.0, "seconds": 484}
+{"unit": "copa", "arm": "local/all", "buckets": {"in_context": {"acc": 0.91, "agree": 0.99, "kl": 0.029330801176084907, "n": 100}}, "lr": 0.0003, "seed": 0, "epoch": 1, "requests_seen": 290, "seconds": 172}
+{"unit": "copa", "arm": "global/all", "buckets": {"in_context": {"acc": 0.88, "agree": 0.9, "kl": 0.24249063296764028, "n": 100}}, "lr": 5e-05, "seed": 0, "epoch": 1, "requests_seen": 290, "seconds": 139}
+{"unit": "ai2sci", "arm": "ap-teacher (full strength)", "buckets": {"in_context": {"acc": 0.83, "agree": 0.95, "kl": 0.049136896605511494, "n": 500}}, "alpha": 1.0, "seconds": 1377}
+{"unit": "ai2sci", "arm": "local/all", "buckets": {"in_context": {"acc": 0.828, "agree": 0.942, "kl": 0.03405740052908192, "n": 500}}, "lr": 0.0003, "seed": 0, "epoch": 1, "requests_seen": 500, "seconds": 709}
+{"unit": "ai2sci", "arm": "global/all", "buckets": {"in_context": {"acc": 0.822, "agree": 0.844, "kl": 0.40540200921714187, "n": 500}}, "lr": 5e-05, "seed": 0, "epoch": 1, "requests_seen": 500, "seconds": 654}

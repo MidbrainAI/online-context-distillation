@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="360" viewBox="0 0 1040 360">
+  <title>Online context distillation in one serving stream</title>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#33485a"/></marker>
+    <marker id="update" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7752a1"/></marker>
+    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10V0H10" fill="none" stroke="#fff" stroke-width="1.8"/></pattern>
+    <g id="layer" stroke="#516878" stroke-linejoin="round"><path fill="#dbe7ed" d="M0 0l17-10h77L77 0Z"/><path fill="#aec4cf" d="M77 0l17-10v12L77 12Z"/><rect width="77" height="12" rx="1" fill="#f3f7f8"/></g>
+    <g id="decoder"><use xlink:href="#layer" y="40"/><use xlink:href="#layer" y="20"/><use xlink:href="#layer"/></g>
+    <g id="answer" stroke="#546c78" stroke-width="1.6"><path d="M0 0h44v30H14l-8 7v-7H0Z" fill="white"/><path d="M8 9h27M8 15h21M8 21h15"/></g>
+    <g id="q" fill="#7ebbb1" stroke="#377f76"><rect width="17" height="22" rx="3"/><rect x="21" width="17" height="22" rx="3"/></g>
+    <g id="c" fill="#efc071" stroke="#b37c2c"><rect width="17" height="22" rx="3"/><rect x="21" width="17" height="22" rx="3"/><rect x="42" width="17" height="22" rx="3"/></g>
+  </defs>
+  <rect width="1040" height="360" fill="white"/>
+  <g font-family="DejaVu Sans,sans-serif" fill="#233946">
+    <g font-size="21" font-weight="bold"><text x="22" y="30">In-context serving</text><text x="602" y="30">Adapter serving</text></g>
+    <path d="M265 23H564" fill="none" stroke="#c1ccce" stroke-width="1.4" marker-end="url(#arrow)"/>
+    <g font-size="17" text-anchor="middle">
+      <use xlink:href="#c" x="23" y="84"/><use xlink:href="#q" x="90" y="84"/>
+      <text x="89" y="144"><tspan fill="#a56806">Document</tspan> + <tspan fill="#19756a">query</tspan></text>
+      <use xlink:href="#decoder" x="218" y="68"/><text x="265" y="144">Frozen decoder</text>
+      <use xlink:href="#answer" x="390" y="80"/><text x="412" y="144">Answer</text>
+      <use xlink:href="#q" x="613" y="84"/><text x="632" y="144"><tspan fill="#19756a">Query</tspan> only</text>
+      <use xlink:href="#decoder" x="734" y="68"/><text x="782" y="144">Same decoder</text>
+      <rect x="742" y="88" width="60" height="12" rx="2" fill="#ba9bd0" stroke="#7752a1"/>
+      <use xlink:href="#answer" x="911" y="80"/><text x="933" y="144">Answer</text>
+    </g>
+    <g fill="none" stroke="#33485a" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M135 94H211"/><path d="M318 94H382"/><path d="M658 94h69"/><path d="M835 94h68"/>
+    </g>
+    <rect x="22" y="184" width="865" height="161" rx="15" fill="#f6f8fa" stroke="#c7d4da"/>
+    <path d="M218 114H191Q184 114 184 121V182" fill="none" stroke="#657f88" stroke-dasharray="4 4" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <g font-size="17"><text x="40" y="211" font-weight="bold">Inside each fitted attention block</text><text x="387" y="211" fill="#536875">Ridge statistics accumulate across requests</text></g>
+    <g transform="translate(40,224)" font-size="17" text-anchor="middle">
+      <rect x="0" y="0" width="36" height="28" fill="#efc071" stroke="white"/><text x="18" y="20">.20</text>
+      <rect x="36" y="0" width="36" height="28" fill="#efc071" stroke="white"/><text x="54" y="20">.15</text>
+      <rect x="72" y="0" width="36" height="28" fill="#efc071" stroke="white"/><text x="90" y="20">.25</text>
+      <rect x="108" y="0" width="36" height="28" fill="#7ebbb1" stroke="white"/><text x="126" y="20">.40</text>
+      <rect x="144" y="0" width="36" height="28" fill="#7ebbb1" stroke="white"/><text x="162" y="20">0</text>
+      <rect x="0" y="28" width="36" height="28" fill="#efc071" stroke="white"/><text x="18" y="48">.10</text>
+      <rect x="36" y="28" width="36" height="28" fill="#efc071" stroke="white"/><text x="54" y="48">.20</text>
+      <rect x="72" y="28" width="36" height="28" fill="#efc071" stroke="white"/><text x="90" y="48">.10</text>
+      <rect x="108" y="28" width="36" height="28" fill="#7ebbb1" stroke="white"/><text x="126" y="48">.15</text>
+      <rect x="144" y="28" width="36" height="28" fill="#7ebbb1" stroke="white"/><text x="162" y="48">.45</text>
+    </g>
+    <g transform="translate(258,224)" font-size="17" text-anchor="middle">
+      <rect x="0" y="0" width="36" height="28" fill="#e2e6e9" stroke="white"/><text fill="#536875" x="18" y="20">0</text>
+      <rect x="36" y="0" width="36" height="28" fill="#e2e6e9" stroke="white"/><text fill="#536875" x="54" y="20">0</text>
+      <rect x="72" y="0" width="36" height="28" fill="#e2e6e9" stroke="white"/><text fill="#536875" x="90" y="20">0</text>
+      <rect x="108" y="0" width="36" height="28" fill="#7ebbb1" stroke="white"/><text x="126" y="20">.40</text>
+      <rect x="144" y="0" width="36" height="28" fill="#7ebbb1" stroke="white"/><text x="162" y="20">0</text>
+      <rect x="0" y="28" width="36" height="28" fill="#e2e6e9" stroke="white"/><text fill="#536875" x="18" y="48">0</text>
+      <rect x="36" y="28" width="36" height="28" fill="#e2e6e9" stroke="white"/><text fill="#536875" x="54" y="48">0</text>
+      <rect x="72" y="28" width="36" height="28" fill="#e2e6e9" stroke="white"/><text fill="#536875" x="90" y="48">0</text>
+      <rect x="108" y="28" width="36" height="28" fill="#7ebbb1" stroke="white"/><text x="126" y="48">.15</text>
+      <rect x="144" y="28" width="36" height="28" fill="#7ebbb1" stroke="white"/><text x="162" y="48">.45</text>
+    </g>
+    <g transform="translate(476,224)" font-size="17" text-anchor="middle">
+      <rect x="0" y="0" width="36" height="28" fill="#7ebbb1" stroke="white"/><text x="18" y="20">1</text>
+      <rect x="36" y="0" width="36" height="28" fill="#7ebbb1" stroke="white"/><text x="54" y="20">0</text>
+      <rect x="0" y="28" width="36" height="28" fill="#7ebbb1" stroke="white"/><text x="18" y="48">.25</text>
+      <rect x="36" y="28" width="36" height="28" fill="#7ebbb1" stroke="white"/><text x="54" y="48">.75</text>
+    </g>
+    <g transform="translate(620,232)"><rect width="40" height="40" fill="#849eac"/><rect width="40" height="40" fill="url(#grid)"/><rect x="52" width="40" height="40" fill="#a28bb6"/><rect x="52" width="40" height="40" fill="url(#grid)"/></g>
+    <g fill="none" stroke="#33485a" stroke-width="2" marker-end="url(#arrow)"><path d="M225 252H252"/><path d="M443 252H470"/><path d="M554 252H614"/><path d="M718 252H742"/></g>
+    <rect x="748" y="234" width="120" height="35" rx="9" fill="#f1eaf7" stroke="#7752a1"/>
+    <path d="M874 252C926 252 882 158 836 126Q819 112 799 100" fill="none" stroke="#7752a1" stroke-width="2.5" marker-end="url(#update)"/>
+    <g font-size="17" text-anchor="middle"><text x="130" y="305">Recorded attention</text><text x="348" y="305">Mask document</text><text x="512" y="305">Renormalize</text><text x="666" y="305">Feature and target</text><text x="666" y="327">moments</text><text x="808" y="258">Ridge solve</text></g>
+    <text x="911" y="207" font-size="17" fill="#68478d">Apply update</text><text x="911" y="229" font-size="17" fill="#68478d">after switch</text>
+  </g>
+</svg>
