@@ -1,8 +1,19 @@
+<a href="https://www.midbrain.ai/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/midbrain-dark.svg">
+    <img src="assets/midbrain.svg" alt="MidBrain" width="136">
+  </picture>
+</a>
+
 # Online Context Distillation: Learning from a Single Forward Pass
 
-Jesper Derehag · [MidBrain AI](https://www.midbrain.ai)
+[![Preprint (PDF)](https://img.shields.io/badge/Preprint-PDF-b31b1b.svg)](paper/paper.pdf)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg)](pyproject.toml)
+[![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-22863a.svg)](LICENSE)
 
-[Preprint (PDF)](paper/paper.pdf) · [LaTeX source](paper/paper.tex) · [Paper-to-run index](experiments/results/README.md) · [Run configurations](experiments/runs.json)
+Jesper Derehag · [MidBrain Research](https://www.midbrain.ai/#research) · [MidBrain Memory](https://memory.midbrain.ai/)
+
+[LaTeX source](paper/paper.tex) · [Paper-to-run index](experiments/results/README.md) · [Run configurations](experiments/runs.json)
 
 When many requests share a document, an inference server can learn an adapter while it answers them. We use the attention weights and values from the serving pass to compute how each layer's output would change if the query could no longer attend to the document. We fit the adapter to recover that contribution. After the switch, the server answers new requests without the document.
 
