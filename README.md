@@ -7,7 +7,7 @@
 
 # Online Context Distillation: Learning from a Single Forward Pass
 
-[![Preprint (PDF)](https://img.shields.io/badge/Preprint-PDF-b31b1b.svg)](paper/paper.pdf)
+[![arXiv:2612.26372](https://img.shields.io/badge/arXiv-2612.26372-b31b1b.svg)](https://arxiv.org/abs/2612.26372)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg)](pyproject.toml)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-22863a.svg)](LICENSE)
 
